@@ -1,0 +1,12 @@
+{
+  "name": "dhana-sekar-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build-site.cjs && tailwindcss -c tailwind.config.js -i ./tailwind.input.css -o ./assets/site.css --minify && node scripts/copy-three.cjs"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17",
+    "three": "0.128.0"
+  }
+}

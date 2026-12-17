@@ -1,0 +1,2927 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Dhana Sekar V | Mechanical Engineer &amp; Quality Engineering Portfolio</title>
+  <meta name="description" content="Portfolio of Dhana Sekar V, a Mechanical Engineer specializing in automotive product quality, root-cause analysis, lean manufacturing, and business operations." />
+  <meta name="author" content="Dhana Sekar V" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#000000" />
+  <link rel="canonical" href="./" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Dhana Sekar V Portfolio" />
+  <meta property="og:title" content="Dhana Sekar V | Mechanical Engineer &amp; Quality Engineering Portfolio" />
+  <meta property="og:description" content="Automotive product quality, root-cause analysis, lean manufacturing, and business operations." />
+  <meta name="twitter:card" content="summary" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Dhana Sekar V",
+      "jobTitle": "Mechanical Engineer",
+      "description": "Mechanical Engineer specializing in automotive product quality, root-cause analysis, lean manufacturing, analytics, and business operations.",
+      "knowsAbout": [
+        "Automotive product quality",
+        "Root-cause analysis",
+        "APQP and PPAP",
+        "Lean manufacturing",
+        "Statistical process control",
+        "Business operations",
+        "Financial modeling"
+      ]
+    }
+  </script>
+
+  <!-- Google Fonts: Inter, Space Grotesk, and JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="particle_portrait.png" fetchpriority="high" />
+  <link rel="stylesheet" href="assets/site.css" />
+
+  <!-- Three.js r128 is vendored for reliable static hosting -->
+  <script src="vendor/three.min.js"></script>
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      background-color: #000000;
+      color: #ffffff;
+      overflow: hidden;
+      font-family: 'Space Grotesk', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle Film Grain Overlay */
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 95;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Metallic Chrome/Silver Gradient Typography */
+    .metallic-text {
+      background: linear-gradient(180deg, #ffffff 0%, #eaeaea 55%, #808080 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Precision CAD Crosshair Cursor (Desktop Only) */
+    @media (hover: hover) and (pointer: fine) {
+      body, a, button, input, textarea, label {
+        cursor: none !important;
+      }
+      #cad-cursor {
+        display: block;
+      }
+    }
+    @media (hover: none), (pointer: coarse) {
+      #cad-cursor {
+        display: none !important;
+      }
+    }
+
+    #cad-cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 32px;
+      height: 32px;
+      margin-left: -16px;
+      margin-top: -16px;
+      pointer-events: none;
+      z-index: 9999;
+      mix-blend-mode: difference;
+    }
+    #cad-cursor .ring {
+      position: absolute;
+      inset: 0;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 9999px;
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease;
+    }
+    #cad-cursor .dot {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 4px;
+      height: 4px;
+      margin: -2px 0 0 -2px;
+      background: #ffffff;
+      border-radius: 9999px;
+    }
+    #cad-cursor .cross-h,
+    #cad-cursor .cross-v {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.45);
+    }
+    #cad-cursor .cross-h { top: 50%; left: -5px; right: -5px; height: 1px; }
+    #cad-cursor .cross-v { left: 50%; top: -5px; bottom: -5px; width: 1px; }
+    #cad-cursor.hovering .ring {
+      transform: scale(1.55);
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    /* Preloader Animations */
+    @keyframes spinCW {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spinCCW {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    .spin-cw { animation: spinCW 11s linear infinite; }
+    .spin-ccw { animation: spinCCW 7s linear infinite; }
+
+    /* Tactile Monochrome Inverted Sweep Button */
+    .btn-sweep {
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+      transition: color 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+    }
+    .btn-sweep::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: #ffffff;
+      transform: translateY(104%);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: -1;
+    }
+    .btn-sweep:hover {
+      color: #000000;
+      border-color: #ffffff;
+    }
+    .btn-sweep:hover::after {
+      transform: translateY(0%);
+    }
+
+    /* Active Page Overlay Unfold / Scale Transition */
+    .page-stage {
+      font-family: 'Inter', sans-serif;
+      position: fixed;
+      inset: 0;
+      z-index: 25;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.38);
+      filter: blur(6px);
+      transition:
+        opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+        filter 0.55s ease;
+      will-change: transform, opacity;
+    }
+
+    .page-stage.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1);
+      filter: blur(0px);
+    }
+
+    .page-stage.folding-away {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.32);
+      filter: blur(8px);
+    }
+
+    /* Clean Internal Scroll Container (No Scroll Traps) */
+    .page-scroll-area {
+      flex: 1;
+      width: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+      touch-action: pan-y;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+    }
+    .page-scroll-area::-webkit-scrollbar {
+      width: 4px;
+    }
+    .page-scroll-area::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .page-scroll-area::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 9999px;
+    }
+
+    /* Interactive Skill Matrix Hover Illumination */
+    .skill-item {
+      transition: opacity 0.25s ease, transform 0.25s ease, color 0.25s ease;
+    }
+    .skills-matrix.has-hover .skill-item {
+      opacity: 0.32;
+    }
+    .skills-matrix.has-hover .skill-item.highlighted {
+      opacity: 1;
+      color: #ffffff;
+      transform: translateX(6px);
+    }
+    .skill-item .skill-bar-fill {
+      transform: scaleX(0.35);
+      transform-origin: left center;
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease;
+    }
+    .skill-item.highlighted .skill-bar-fill,
+    .skill-item:hover .skill-bar-fill {
+      transform: scaleX(1);
+      background-color: #ffffff;
+    }
+
+    /* Single Persistent #hero-lockup (Never Disappears or Swaps) */
+    #hero-lockup {
+      will-change: transform;
+      transform-origin: left bottom;
+    }
+    #home-role-tag {
+      will-change: transform, opacity;
+    }
+
+    /* Precision Calibration Dial Needle */
+    #dial-needle-group {
+      transform-origin: 150px 150px;
+      transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .dial-skill-bar {
+      transform-origin: left center;
+      transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.3; transform: scale(0.75); }
+    }
+    .status-pulse {
+      animation: pulseDot 2s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="bg-black text-white selection:bg-white selection:text-black">
+
+  <!-- Film Grain -->
+  <div class="film-grain"></div>
+
+  <!-- Precision CAD Crosshair Cursor -->
+  <div id="cad-cursor">
+    <div class="ring"></div>
+    <div class="cross-h"></div>
+    <div class="cross-v"></div>
+    <div class="dot"></div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. SPATIAL CALIBRATION PRELOADER (00% -> 100%)                        -->
+  <!-- ===================================================================== -->
+  <div
+    id="preloader-overlay"
+    class="fixed inset-0 z-[80] bg-black flex flex-col items-center justify-center px-6 transition-opacity duration-500"
+  >
+    <div class="relative w-44 h-44 sm:w-52 sm:h-52 flex items-center justify-center">
+      <!-- Outer Rotating Hairline Crosshair Ring -->
+      <svg class="absolute inset-0 w-full h-full spin-cw text-white/35" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="94" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 6" />
+        <line x1="100" y1="0" x2="100" y2="14" stroke="#ffffff" stroke-width="1.5" />
+        <line x1="100" y1="186" x2="100" y2="200" stroke="#ffffff" stroke-width="1.5" />
+        <line x1="0" y1="100" x2="14" y2="100" stroke="#ffffff" stroke-width="1.5" />
+        <line x1="186" y1="100" x2="200" y2="100" stroke="#ffffff" stroke-width="1.5" />
+      </svg>
+
+      <!-- Inner Counter-Rotating Arc Ring -->
+      <svg class="absolute inset-4 w-[calc(100%-2rem)] h-[calc(100%-2rem)] spin-ccw text-white/85" viewBox="0 0 160 160">
+        <circle cx="80" cy="80" r="72" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="85 130 28 130" />
+      </svg>
+
+      <!-- Center Readout -->
+      <div class="text-center z-10">
+        <div id="preloader-percent" class="font-mono font-bold text-3xl sm:text-4xl tracking-[0.12em] text-white">
+          00%
+        </div>
+        <div class="mt-1 font-mono text-[9px] tracking-[0.25em] text-white/45 uppercase">
+          OPTICAL ENGINE
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-8 w-full max-w-xs text-center">
+      <div id="preloader-status" class="font-mono text-[11px] tracking-[0.2em] text-white/80 uppercase">
+        COMPILING WEBGL RENDERER...
+      </div>
+      <div class="mt-3 w-full h-[1px] bg-white/15 overflow-hidden">
+        <div id="preloader-bar" class="h-full bg-white w-0 transition-all duration-150 ease-out"></div>
+      </div>
+      <div class="mt-2 font-mono text-[10px] tracking-[0.16em] text-white/35">
+        DHANA SEKAR V // SPATIAL ARCHIVE
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 2. THREE.JS 3D WIREFRAME TUNNEL & 18,000-PARTICLE STIPPLE CANVAS      -->
+  <!-- ===================================================================== -->
+  <div id="webgl-container" class="fixed inset-0 z-0 w-full h-full bg-black"></div>
+  <canvas id="portrait-particle-canvas" class="fixed inset-0 z-10 w-full h-full pointer-events-none"></canvas>
+
+  <!-- ===================================================================== -->
+  <!-- 3. 15-SECOND AUTOMATED CINEMATIC INTRO OVERLAY                        -->
+  <!-- ===================================================================== -->
+  <div id="intro-layer" class="fixed inset-0 z-50 hidden pointer-events-auto">
+    <canvas id="intro-2d-canvas" class="w-full h-full block"></canvas>
+
+    <!-- Discreet Top-Right Skip Intro Button -->
+    <button
+      id="skip-intro-btn"
+      type="button"
+      class="fixed top-5 right-5 z-50 px-4 py-2 rounded-full border border-white/30 bg-black/80 backdrop-blur-md font-mono text-[11px] tracking-[0.18em] text-white/85 hover:bg-white hover:text-black transition-all"
+    >
+      SKIP INTRO [ESC]
+    </button>
+
+    <!-- Bottom Hairline Timeline Progress -->
+    <div class="fixed bottom-0 left-0 right-0 h-[2px] bg-white/10 z-50">
+      <div id="intro-timeline-bar" class="h-full bg-white w-0"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 4. FIXED TOP ARCHITECTURAL NAVIGATION BAR (HEIGHT: 64PX)              -->
+  <!-- ===================================================================== -->
+  <header
+    id="top-navbar"
+    class="fixed top-0 left-0 right-0 h-16 z-40 opacity-0 pointer-events-none transition-opacity duration-500 border-b border-white/15 bg-black/75 backdrop-blur-md"
+  >
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-full flex items-center justify-between gap-2">
+      <!-- Portfolio Brand -->
+      <button type="button" data-warp-to="0" class="warp-trigger flex items-center gap-2.5 text-left group">
+        <span class="w-2 h-2 rounded-full bg-white group-hover:scale-125 transition-transform"></span>
+        <span id="nav-station-code" class="font-mono text-xs sm:text-sm font-semibold tracking-[0.2em] text-white">
+          Portfolio
+        </span>
+      </button>
+
+      <!-- Desktop Section Links -->
+      <nav aria-label="Spatial Tunnel Navigation" class="hidden md:flex items-center gap-1 lg:gap-2">
+        <button type="button" data-warp-to="0" class="warp-trigger nav-pill px-3 py-1.5 rounded-full font-mono text-[11px] tracking-[0.15em] text-white bg-white/15 transition-all">
+          01 HOME
+        </button>
+        <button type="button" data-warp-to="1" class="warp-trigger nav-pill px-3 py-1.5 rounded-full font-mono text-[11px] tracking-[0.15em] text-white/55 hover:text-white transition-all">
+          02 ABOUT
+        </button>
+        <button type="button" data-warp-to="2" class="warp-trigger nav-pill px-3 py-1.5 rounded-full font-mono text-[11px] tracking-[0.15em] text-white/55 hover:text-white transition-all">
+          03 EXPERIENCE
+        </button>
+        <button type="button" data-warp-to="3" class="warp-trigger nav-pill px-3 py-1.5 rounded-full font-mono text-[11px] tracking-[0.15em] text-white/55 hover:text-white transition-all">
+          04 SKILLS
+        </button>
+        <button type="button" data-warp-to="4" class="warp-trigger nav-pill px-3 py-1.5 rounded-full font-mono text-[11px] tracking-[0.15em] text-white/55 hover:text-white transition-all">
+          05 CONTACT
+        </button>
+      </nav>
+
+      <!-- Right Utility Actions -->
+      <div class="flex items-center gap-2">
+        <button
+          id="replay-intro-btn"
+          type="button"
+          title="Replay 15s Cinematic Intro"
+          class="px-3 py-1.5 rounded-full border border-white/20 hover:border-white font-mono text-[10px] sm:text-[11px] tracking-[0.14em] text-white/75 hover:text-white transition-all"
+        >
+          ↻ INTRO
+        </button>
+        <button
+          id="mobile-nav-toggle"
+          type="button"
+          aria-label="Toggle Menu"
+          class="md:hidden p-2 rounded-full border border-white/25 text-white"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-nav-menu" class="hidden md:hidden border-t border-white/15 bg-black/95 backdrop-blur-xl px-4 py-3 space-y-1">
+      <button type="button" data-warp-to="0" class="warp-trigger mobile-pill block w-full text-left px-3 py-2.5 rounded-lg font-mono text-xs tracking-[0.16em] text-white bg-white/15">01 HOME — ENTRANCE</button>
+      <button type="button" data-warp-to="1" class="warp-trigger mobile-pill block w-full text-left px-3 py-2.5 rounded-lg font-mono text-xs tracking-[0.16em] text-white/65">02 ABOUT ME — RIGHT WALL</button>
+      <button type="button" data-warp-to="2" class="warp-trigger mobile-pill block w-full text-left px-3 py-2.5 rounded-lg font-mono text-xs tracking-[0.16em] text-white/65">03 EXPERIENCE — CEILING</button>
+      <button type="button" data-warp-to="3" class="warp-trigger mobile-pill block w-full text-left px-3 py-2.5 rounded-lg font-mono text-xs tracking-[0.16em] text-white/65">04 SKILLS — LEFT WALL</button>
+      <button type="button" data-warp-to="4" class="warp-trigger mobile-pill block w-full text-left px-3 py-2.5 rounded-lg font-mono text-xs tracking-[0.16em] text-white/65">05 CONTACT — FLOOR</button>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 5. 5-SLOT DIRECT STIPPLE-SAMPLER PORTRAIT MANAGER DRAWER              -->
+  <!-- ===================================================================== -->
+  <div
+    id="portraits-drawer"
+    class="fixed inset-0 z-[70] hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4"
+  >
+    <div class="w-full max-w-xl rounded-2xl border border-white/25 bg-[#070707] p-6 sm:p-8 shadow-2xl">
+      <div class="flex items-center justify-between pb-4 border-b border-white/15">
+        <div>
+          <div class="font-mono text-[10px] tracking-[0.22em] text-white/50 uppercase">
+            DIRECT PIXEL-TO-PARTICLE STIPPLE SAMPLER (18,000 PARTICLES)
+          </div>
+          <h3 class="mt-1 font-sans font-bold text-xl text-white">
+            5-PAGE PARTICLE PORTRAIT SLOTS
+          </h3>
+        </div>
+        <button
+          id="close-portraits-drawer-btn"
+          type="button"
+          class="px-3 py-1.5 rounded-full border border-white/25 font-mono text-xs text-white/80 hover:bg-white hover:text-black transition-all"
+        >
+          CLOSE [ESC]
+        </button>
+      </div>
+
+      <p class="mt-3 text-xs sm:text-sm text-neutral-400 leading-relaxed">
+        Upload your black-background stipple portraits (such as <code class="text-white">image_ef7ac7.jpg</code>) or standard photos for each of the 5 pages—or drop any image directly onto the screen. Pre-stippled images are mapped 1:1 into interactive stardust with magnetic cursor physics.
+      </p>
+
+      <div id="portrait-slots-list" class="mt-5 space-y-2.5"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 6. ZERO-OVERLAP INTERACTIVE PAGES (01 HOME -> 05 CONTACT)             -->
+  <!-- ===================================================================== -->
+  <main id="pages-container" class="fixed inset-0 z-20 pointer-events-none">
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- PAGE 01: HOME (Layered Display Typography Over Particle Portrait)   -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="page-0" class="page-stage">
+      <div class="page-scroll-area pt-20 pb-20 px-5 sm:px-10 md:px-16 flex flex-col justify-end">
+        <div class="max-w-6xl mx-auto w-full">
+          <!-- Monumental Foreground Name Headline -->
+          <h1
+            id="hero-lockup"
+            class="font-display font-bold uppercase tracking-[-0.035em] leading-[0.88] metallic-text select-none"
+            style="font-size: clamp(2.2rem, 10.5vw, 8.8rem);"
+          >
+            DHANA SEKAR V
+          </h1>
+
+          <div
+            id="home-role-tag"
+            class="inline-flex items-center mt-3 px-3 py-1 rounded-full border border-white/35 bg-black/50 backdrop-blur-sm font-mono text-[10px] sm:text-xs tracking-[0.18em] uppercase text-white font-semibold"
+          >
+            MECHANICAL ENGINEER
+          </div>
+
+          <!-- Subtitle, Tagline & Portal Trigger -->
+          <div
+            id="home-supporting-content"
+            class="mt-5 sm:mt-7 pt-5 border-t border-white/20 grid grid-cols-1 lg:grid-cols-12 gap-6 items-end"
+          >
+            <div class="lg:col-span-7">
+              <p class="mt-2 text-sm sm:text-base text-neutral-300 max-w-xl leading-relaxed">
+                Precision Quality Engineering &amp; Strategic Business Operations — Delivering zero-defect automotive rigor and scalable commercial leadership.
+              </p>
+            </div>
+
+            <div class="lg:col-span-5 flex flex-wrap items-center lg:justify-end gap-3">
+              <button
+                type="button"
+                data-warp-to="1"
+                class="warp-trigger btn-sweep px-6 py-3 rounded-full border border-white bg-black/60 backdrop-blur-sm font-mono text-xs tracking-[0.18em] uppercase text-white font-semibold"
+              >
+                DIVE INTO TUNNEL ↓
+              </button>
+              <button
+                type="button"
+                data-warp-to="4"
+                class="warp-trigger px-5 py-3 rounded-full border border-white/25 bg-white/10 hover:bg-white hover:text-black backdrop-blur-sm font-mono text-xs tracking-[0.16em] uppercase text-white transition-all"
+              >
+                CONTACT →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- PAGE 02: ABOUT ME (Open Asymmetric Editorial Split — Right Wall)    -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="page-1" class="page-stage">
+      <div class="page-scroll-area pt-20 sm:pt-24 pb-24 px-5 sm:px-10 md:px-16">
+        <div class="max-w-6xl mx-auto w-full">
+          <!-- Architectural Eyebrow -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/20">
+            <span class="font-mono text-xs tracking-[0.24em] text-white/70 uppercase">
+              02 // ABOUT ME — RIGHT WALL ARCHIVE
+            </span>
+            <span class="font-mono text-[11px] tracking-[0.18em] text-white/50 uppercase">
+              ERODE, TAMIL NADU, INDIA
+            </span>
+          </div>
+
+          <!-- Open Editorial Split (No Heavy Boxes — Particle Portrait Visible Behind) -->
+          <div class="mt-8 sm:mt-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            <!-- Left Column: Oversized Display Statement -->
+            <div class="lg:col-span-6">
+              <h2
+                class="font-display font-bold uppercase tracking-[-0.03em] leading-[0.95] text-white"
+                style="font-size: clamp(2.3rem, 5.2vw, 4.4rem);"
+              >
+                ENGINEERING PRECISION.<br />
+                <span class="metallic-text">COMMERCIAL VISION.</span>
+              </h2>
+
+              <!-- Hairline Typographic Metrics Strip -->
+              <div class="mt-8 sm:mt-10 pt-6 border-t border-white/25 grid grid-cols-3 gap-4">
+                <div>
+                  <div class="font-display font-bold text-2xl sm:text-3xl text-white">3+ YRS</div>
+                  <div class="mt-1 font-mono text-[10px] tracking-[0.14em] text-white/60 uppercase">
+                    MAHINDRA QUALITY
+                  </div>
+                </div>
+                <div class="border-l border-white/15 pl-4">
+                  <div class="font-display font-bold text-2xl sm:text-3xl text-white">B.E.</div>
+                  <div class="mt-1 font-mono text-[10px] tracking-[0.14em] text-white/60 uppercase">
+                    MECHANICAL ENG.
+                  </div>
+                </div>
+                <div class="border-l border-white/15 pl-4">
+                  <div class="font-display font-bold text-2xl sm:text-3xl text-white">LEAD</div>
+                  <div class="mt-1 font-mono text-[10px] tracking-[0.14em] text-white/60 uppercase">
+                    BUSINESS OPS
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Floating Narrative & Credential Hairline Rows -->
+            <div class="lg:col-span-6 space-y-6 bg-black/45 backdrop-blur-[2px] p-5 sm:p-6 border-l border-white/25">
+              <p class="text-base sm:text-lg text-neutral-200 leading-relaxed font-light">
+                I am <strong class="text-white font-semibold">Dhana Sekar V</strong>, a Mechanical Engineer and operations-focused entrepreneur based in Erode, Tamil Nadu.
+              </p>
+              <p class="text-sm sm:text-base text-neutral-300 leading-relaxed">
+                With over three years of frontline automotive manufacturing experience as a <strong class="text-white font-medium">Product Quality Engineer at Mahindra</strong>, I specialize in root-cause defect elimination, OEM compliance, and lean process optimization. Today, I apply that exact analytical discipline to managing and scaling my own business operations.
+              </p>
+
+              <!-- Hairline Academic & Location Rows -->
+              <div class="pt-4 border-t border-white/20 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+                  <span class="font-mono text-[11px] tracking-[0.18em] text-white/50 uppercase">EDUCATION</span>
+                  <div class="sm:text-right">
+                    <div class="font-display font-semibold text-base text-white">B.E. Mechanical Engineering</div>
+                    <div class="font-mono text-xs text-white/70">Anna University, Trichy • 2016 – 2020 Batch</div>
+                  </div>
+                </div>
+
+                <div class="pt-3 border-t border-white/10 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+                  <span class="font-mono text-[11px] tracking-[0.18em] text-white/50 uppercase">AUTOMOTIVE TENURE</span>
+                  <div class="sm:text-right">
+                    <div class="font-display font-semibold text-base text-white">Product Quality Engineer</div>
+                    <div class="font-mono text-xs text-white/70">Mahindra Automobile Company • 3+ Years</div>
+                  </div>
+                </div>
+
+                <div class="pt-3 border-t border-white/10 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+                  <span class="font-mono text-[11px] tracking-[0.18em] text-white/50 uppercase">BASE &amp; STATUS</span>
+                  <div class="sm:text-right">
+                    <div class="font-display font-semibold text-base text-white">Erode, Tamil Nadu, India</div>
+                    <div class="font-mono text-xs text-white/70">Available for Roles &amp; Collaborations</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Boundary Navigation Footer -->
+          <div class="mt-12 pt-5 border-t border-white/20 flex items-center justify-between gap-4">
+            <button type="button" data-warp-to="0" class="warp-trigger font-mono text-xs tracking-[0.16em] text-white/60 hover:text-white transition-colors">
+              ↑ 01 HOME
+            </button>
+            <div class="scroll-boundary-cue font-mono text-[10px] tracking-[0.2em] text-white/50 uppercase hidden sm:block">
+              SCROLL AT BOTTOM TO ROTATE TO CEILING →
+            </div>
+            <button type="button" data-warp-to="2" class="warp-trigger btn-sweep px-5 py-2.5 rounded-full border border-white/40 font-mono text-xs tracking-[0.16em] text-white">
+              03 EXPERIENCE ↓
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- PAGE 03: EXPERIENCE (Precision Vernier Measurement Spine — Ceiling) -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="page-2" class="page-stage">
+      <div class="page-scroll-area pt-20 sm:pt-24 pb-24 px-5 sm:px-10 md:px-16">
+        <div class="max-w-6xl mx-auto w-full">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/20">
+            <span class="font-mono text-xs tracking-[0.24em] text-white/70 uppercase">
+              03 // CAREER TIMELINE — CEILING ARCHIVE
+            </span>
+            <span class="font-mono text-[11px] tracking-[0.18em] text-white/50 uppercase">
+              VERNIER CHRONOLOGY
+            </span>
+          </div>
+
+          <h2
+            class="mt-6 font-display font-bold uppercase tracking-[-0.03em] leading-[0.95] text-white"
+            style="font-size: clamp(2.1rem, 4.8vw, 4rem);"
+          >
+            INDUSTRIAL &amp; EXECUTIVE TRACK
+          </h2>
+
+          <!-- Open Vertical Vernier Measurement Spine -->
+          <div class="mt-10 relative pl-7 sm:pl-12 border-l border-white/30 space-y-12">
+            <!-- Millimeter Scale Tick Marks along Spine -->
+            <div class="pointer-events-none absolute left-0 top-0 bottom-0 w-3 flex flex-col justify-between py-2">
+              <span class="w-2.5 h-[1px] bg-white/60"></span>
+              <span class="w-1.5 h-[1px] bg-white/30"></span>
+              <span class="w-2.5 h-[1px] bg-white/60"></span>
+              <span class="w-1.5 h-[1px] bg-white/30"></span>
+              <span class="w-2.5 h-[1px] bg-white/60"></span>
+              <span class="w-1.5 h-[1px] bg-white/30"></span>
+              <span class="w-2.5 h-[1px] bg-white/60"></span>
+            </div>
+
+            <!-- Milestone 01: Current Venture -->
+            <article class="relative bg-black/45 backdrop-blur-[2px] p-5 sm:p-6 border-b border-white/20">
+              <span class="absolute -left-[33px] sm:-left-[53px] top-6 w-3 h-3 rounded-full bg-white ring-4 ring-black"></span>
+
+              <div class="flex flex-col lg:flex-row lg:items-baseline justify-between gap-2">
+                <div>
+                  <span class="font-mono text-[11px] tracking-[0.2em] text-white/60 uppercase">
+                    STAGE 02 // CURRENT LEADERSHIP
+                  </span>
+                  <h3 class="mt-1 font-display font-bold text-2xl sm:text-3xl text-white">
+                    Founder &amp; Business Operations Lead
+                  </h3>
+                  <div class="font-mono text-xs sm:text-sm text-white/80 mt-0.5">
+                    Own Business Management — Erode, Tamil Nadu
+                  </div>
+                </div>
+                <div class="font-display font-bold text-xl sm:text-2xl tracking-tight text-white/90">
+                  2026 — PRESENT
+                </div>
+              </div>
+
+              <div class="mt-5 grid grid-cols-1 md:grid-cols-3 gap-5 pt-4 border-t border-white/15 text-sm text-neutral-300 leading-relaxed">
+                <div>
+                  <div class="font-mono text-[10px] tracking-[0.16em] text-white/50 uppercase mb-1">01 / OPERATIONS</div>
+                  Directing end-to-end commercial operations, supply chain coordination, inventory planning, and daily execution.
+                </div>
+                <div>
+                  <div class="font-mono text-[10px] tracking-[0.16em] text-white/50 uppercase mb-1">02 / ANALYTICS</div>
+                  Leveraging structured Excel financial modeling and data analysis to optimize profit margins and cost efficiency.
+                </div>
+                <div>
+                  <div class="font-mono text-[10px] tracking-[0.16em] text-white/50 uppercase mb-1">03 / GROWTH &amp; SALES</div>
+                  Driving B2B/B2C client acquisition, vendor negotiations, and long-term commercial partnerships.
+                </div>
+              </div>
+            </article>
+
+            <!-- Milestone 02: Mahindra -->
+            <article class="relative bg-black/45 backdrop-blur-[2px] p-5 sm:p-6 border-b border-white/20">
+              <span class="absolute -left-[33px] sm:-left-[53px] top-6 w-3 h-3 rounded-full border-2 border-white bg-black ring-4 ring-black"></span>
+
+              <div class="flex flex-col lg:flex-row lg:items-baseline justify-between gap-2">
+                <div>
+                  <span class="font-mono text-[11px] tracking-[0.2em] text-white/60 uppercase">
+                    STAGE 01 // AUTOMOTIVE MANUFACTURING
+                  </span>
+                  <h3 class="mt-1 font-display font-bold text-2xl sm:text-3xl text-white">
+                    Product Quality Engineer
+                  </h3>
+                  <div class="font-mono text-xs sm:text-sm text-white/80 mt-0.5">
+                    Mahindra (Automobile Company)
+                  </div>
+                </div>
+                <div class="font-display font-bold text-xl sm:text-2xl tracking-tight text-white/90">
+                  APR 2022 — APR 2026
+                </div>
+              </div>
+
+              <div class="mt-5 grid grid-cols-1 md:grid-cols-3 gap-5 pt-4 border-t border-white/15 text-sm text-neutral-300 leading-relaxed">
+                <div>
+                  <div class="font-mono text-[10px] tracking-[0.16em] text-white/50 uppercase mb-1">01 / QUALITY ASSURANCE</div>
+                  Enforced stringent OEM product quality standards across automotive assemblies, incoming parts, and final line audits.
+                </div>
+                <div>
+                  <div class="font-mono text-[10px] tracking-[0.16em] text-white/50 uppercase mb-1">02 / ROOT CAUSE &amp; CAPA</div>
+                  Executed structured 8D, 5-Why, and FMEA investigations to eliminate assembly defects and elevate first-pass yield.
+                </div>
+                <div>
+                  <div class="font-mono text-[10px] tracking-[0.16em] text-white/50 uppercase mb-1">03 / CROSS-FUNCTIONAL</div>
+                  Partnered with R&amp;D, production, and supplier teams to validate APQP/PPAP milestones and component tolerances.
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Boundary Navigation Footer -->
+          <div class="mt-12 pt-5 border-t border-white/20 flex items-center justify-between gap-4">
+            <button type="button" data-warp-to="1" class="warp-trigger font-mono text-xs tracking-[0.16em] text-white/60 hover:text-white transition-colors">
+              ↑ 02 ABOUT ME
+            </button>
+            <div class="scroll-boundary-cue font-mono text-[10px] tracking-[0.2em] text-white/50 uppercase hidden sm:block">
+              SCROLL AT BOTTOM TO ROTATE TO LEFT WALL →
+            </div>
+            <button type="button" data-warp-to="3" class="warp-trigger btn-sweep px-5 py-2.5 rounded-full border border-white/40 font-mono text-xs tracking-[0.16em] text-white">
+              04 SKILLS ↓
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- PAGE 04: SKILLS (Interactive Borderless Typographic Matrix — Left)  -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="page-3" class="page-stage">
+      <div class="page-scroll-area pt-20 sm:pt-24 pb-24 px-5 sm:px-10 md:px-16">
+        <div class="max-w-6xl mx-auto w-full">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/20">
+            <span class="font-mono text-xs tracking-[0.24em] text-white/70 uppercase">
+              04 // SKILL CONSTELLATION — LEFT WALL ARCHIVE
+            </span>
+            <span class="font-mono text-[11px] tracking-[0.18em] text-white/50 uppercase">
+              HOVER ANY SKILL TO TRACE SYNERGY
+            </span>
+          </div>
+
+          <h2
+            class="mt-6 font-display font-bold uppercase tracking-[-0.03em] leading-[0.95] text-white"
+            style="font-size: clamp(2.1rem, 4.8vw, 4rem);"
+          >
+            CAPABILITIES &amp; DOMAIN TELEMETRY
+          </h2>
+
+          <!-- Asymmetric skill telemetry cards -->
+          <div id="skills-matrix" class="skills-matrix mt-8 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-stretch">
+            <article class="relative overflow-hidden lg:col-span-7 rounded-2xl border border-white/15 bg-black/75 backdrop-blur-md p-5 sm:p-7">
+              <span aria-hidden="true" class="absolute -right-1 -top-8 font-display text-[9rem] leading-none font-bold text-white/[0.035] select-none pointer-events-none">01</span>
+              <div class="flex items-start justify-between gap-4 border-b border-white/15 pb-4">
+                <div class="flex items-start gap-4">
+                  <span class="font-display text-4xl sm:text-5xl leading-none font-bold text-white/35">01</span>
+                  <div>
+                    <div class="font-mono text-[10px] tracking-[0.22em] text-white/45 uppercase">Quality / Mechanical</div>
+                    <h3 class="mt-1 font-display text-lg sm:text-xl font-semibold tracking-wide text-white uppercase">Precision Systems</h3>
+                  </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full border border-white/20 font-mono text-[9px] tracking-[0.16em] text-white/65 uppercase">OEM / QA</span>
+              </div>
+              <ul class="mt-2 grid grid-cols-1 sm:grid-cols-2 sm:gap-x-6">
+                <li class="skill-item border-b border-white/10 py-3" data-group="qa">
+                  <div class="flex justify-between gap-3 text-sm font-medium text-neutral-200"><span>Product Quality Assurance (QA/QC)</span><span class="font-mono text-xs text-white/50">96%</span></div>
+                  <div class="mt-2 h-[2px] w-full bg-white/10"><div class="skill-bar-fill h-full w-[96%] bg-white/60"></div></div>
+                </li>
+                <li class="skill-item border-b border-white/10 py-3" data-group="qa">
+                  <div class="flex justify-between gap-3 text-sm font-medium text-neutral-200"><span>8D Root-Cause Analysis &amp; CAPA</span><span class="font-mono text-xs text-white/50">95%</span></div>
+                  <div class="mt-2 h-[2px] w-full bg-white/10"><div class="skill-bar-fill h-full w-[95%] bg-white/60"></div></div>
+                </li>
+                <li class="skill-item border-b border-white/10 py-3" data-group="qa">
+                  <div class="flex justify-between gap-3 text-sm font-medium text-neutral-200"><span>APQP, PPAP &amp; FMEA Compliance</span><span class="font-mono text-xs text-white/50">92%</span></div>
+                  <div class="mt-2 h-[2px] w-full bg-white/10"><div class="skill-bar-fill h-full w-[92%] bg-white/60"></div></div>
+                </li>
+                <li class="skill-item border-b border-white/10 py-3" data-group="qa">
+                  <div class="flex justify-between gap-3 text-sm font-medium text-neutral-200"><span>GD&amp;T, Metrology &amp; CAD Review</span><span class="font-mono text-xs text-white/50">88%</span></div>
+                  <div class="mt-2 h-[2px] w-full bg-white/10"><div class="skill-bar-fill h-full w-[88%] bg-white/60"></div></div>
+                </li>
+                <li class="skill-item border-b border-white/10 py-3" data-group="qa">
+                  <div class="flex justify-between gap-3 text-sm font-medium text-neutral-200"><span>Six Sigma &amp; Lean Manufacturing</span><span class="font-mono text-xs text-white/50">90%</span></div>
+                  <div class="mt-2 h-[2px] w-full bg-white/10"><div class="skill-bar-fill h-full w-[90%] bg-white/60"></div></div>
+                </li>
+              </ul>
+            </article>
+
+            <article class="relative overflow-hidden lg:col-span-5 rounded-2xl border border-white/15 bg-black/75 backdrop-blur-md p-5 sm:p-7">
+              <span aria-hidden="true" class="absolute -right-1 -top-8 font-display text-[9rem] leading-none font-bold text-white/[0.035] select-none pointer-events-none">02</span>
+              <div class="flex items-start justify-between gap-4 border-b border-white/15 pb-4">
+                <div class="flex items-start gap-4">
+                  <span class="font-display text-4xl sm:text-5xl leading-none font-bold text-white/35">02</span>
+                  <div>
+                    <div class="font-mono text-[10px] tracking-[0.22em] text-white/45 uppercase">Data / Analytics</div>
+                    <h3 class="mt-1 font-display text-lg sm:text-xl font-semibold tracking-wide text-white uppercase">Data Signals</h3>
+                  </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full border border-white/20 font-mono text-[9px] tracking-[0.16em] text-white/65 uppercase">DATA</span>
+              </div>
+              <ul class="mt-2">
+                <li class="skill-item border-b border-white/10 py-3" data-group="data">
+                  <div class="flex justify-between gap-3 text-sm font-medium text-neutral-200"><span>Advanced Excel &amp; Financial Modeling</span><span class="font-mono text-xs text-white/50">94%</span></div>
+                  <div class="mt-2 h-[2px] w-full bg-white/10"><div class="skill-bar-fill h-full w-[94%] bg-white/60"></div></div>
+                </li>
+                <li class="skill-item border-b border-white/10 py-3" data-group="data">
+                  <div class="flex justify-between gap-3 text-sm font-medium text-neutral-200"><span>Statistical Process Control (SPC)</span><span class="font-mono text-xs text-white/50">91%</span></div>
+                  <div class="mt-2 h-[2px] w-full bg-white/10"><div class="skill-bar-fill h-full w-[91%] bg-white/60"></div></div>
+                </li>
+                <li class="skill-item border-b border-white/10 py-3" data-group="data">
+                  <div class="flex justify-between gap-3 text-sm font-medium text-neutral-200"><span>KPI Dashboards &amp; Defect Tracking</span><span class="font-mono text-xs text-white/50">92%</span></div>
+                  <div class="mt-2 h-[2px] w-full bg-white/10"><div class="skill-bar-fill h-full w-[92%] bg-white/60"></div></div>
+                </li>
+                <li class="skill-item border-b border-white/10 py-3" data-group="data">
+                  <div class="flex justify-between gap-3 text-sm font-medium text-neutral-200"><span>Inventory &amp; Demand Forecasting</span><span class="font-mono text-xs text-white/50">89%</span></div>
+                  <div class="mt-2 h-[2px] w-full bg-white/10"><div class="skill-bar-fill h-full w-[89%] bg-white/60"></div></div>
+                </li>
+              </ul>
+            </article>
+
+            <article class="relative overflow-hidden lg:col-span-12 rounded-2xl border border-white/15 bg-black/75 backdrop-blur-md p-5 sm:p-7">
+              <span aria-hidden="true" class="absolute -right-1 -top-10 font-display text-[9rem] leading-none font-bold text-white/[0.035] select-none pointer-events-none">03</span>
+              <div class="flex flex-wrap items-start justify-between gap-4 border-b border-white/15 pb-4">
+                <div class="flex items-start gap-4">
+                  <span class="font-display text-4xl sm:text-5xl leading-none font-bold text-white/35">03</span>
+                  <div>
+                    <div class="font-mono text-[10px] tracking-[0.22em] text-white/45 uppercase">Business / Sales</div>
+                    <h3 class="mt-1 font-display text-lg sm:text-xl font-semibold tracking-wide text-white uppercase">Operations &amp; Growth</h3>
+                  </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full border border-white/20 font-mono text-[9px] tracking-[0.16em] text-white/65 uppercase">OPS / GROWTH</span>
+              </div>
+              <ul class="mt-2 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 sm:gap-x-6">
+                <li class="skill-item border-b border-white/10 py-3" data-group="biz">
+                  <div class="flex justify-between gap-3 text-sm font-medium text-neutral-200"><span>End-to-End Business Operations</span><span class="font-mono text-xs text-white/50">93%</span></div>
+                  <div class="mt-2 h-[2px] w-full bg-white/10"><div class="skill-bar-fill h-full w-[93%] bg-white/60"></div></div>
+                </li>
+                <li class="skill-item border-b border-white/10 py-3" data-group="biz">
+                  <div class="flex justify-between gap-3 text-sm font-medium text-neutral-200"><span>Strategic Sales &amp; Client Growth</span><span class="font-mono text-xs text-white/50">90%</span></div>
+                  <div class="mt-2 h-[2px] w-full bg-white/10"><div class="skill-bar-fill h-full w-[90%] bg-white/60"></div></div>
+                </li>
+                <li class="skill-item border-b border-white/10 py-3" data-group="biz">
+                  <div class="flex justify-between gap-3 text-sm font-medium text-neutral-200"><span>P&amp;L &amp; Margin Optimization</span><span class="font-mono text-xs text-white/50">89%</span></div>
+                  <div class="mt-2 h-[2px] w-full bg-white/10"><div class="skill-bar-fill h-full w-[89%] bg-white/60"></div></div>
+                </li>
+                <li class="skill-item border-b border-white/10 py-3" data-group="biz">
+                  <div class="flex justify-between gap-3 text-sm font-medium text-neutral-200"><span>Vendor Negotiation &amp; Procurement</span><span class="font-mono text-xs text-white/50">91%</span></div>
+                  <div class="mt-2 h-[2px] w-full bg-white/10"><div class="skill-bar-fill h-full w-[91%] bg-white/60"></div></div>
+                </li>
+              </ul>
+            </article>
+          </div>
+
+          <!-- Boundary Navigation Footer -->
+          <div class="mt-12 pt-5 border-t border-white/20 flex items-center justify-between gap-4">
+            <button type="button" data-warp-to="2" class="warp-trigger font-mono text-xs tracking-[0.16em] text-white/60 hover:text-white transition-colors">
+              ↑ 03 EXPERIENCE
+            </button>
+            <div class="scroll-boundary-cue font-mono text-[10px] tracking-[0.2em] text-white/50 uppercase hidden sm:block">
+              SCROLL AT BOTTOM TO ROTATE TO FLOOR →
+            </div>
+            <button type="button" data-warp-to="4" class="warp-trigger btn-sweep px-5 py-2.5 rounded-full border border-white/40 font-mono text-xs tracking-[0.16em] text-white">
+              05 CONTACT ↓
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- PAGE 05: CONTACT (Split Inquiry Canvas + Terminal Form — Floor)     -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="page-4" class="page-stage">
+      <div class="page-scroll-area pt-20 sm:pt-24 pb-24 px-5 sm:px-10 md:px-16">
+        <div class="max-w-6xl mx-auto w-full">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/20">
+            <span class="font-mono text-xs tracking-[0.24em] text-white/70 uppercase">
+              05 // INITIATE CONTACT — FLOOR ARCHIVE
+            </span>
+            <span class="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.16em] text-white uppercase">
+              <span class="w-2 h-2 rounded-full bg-white status-pulse"></span>
+              AVAILABLE FOR OPPORTUNITIES &amp; COLLABORATIONS
+            </span>
+          </div>
+
+          <!-- Split Inquiry Canvas -->
+          <div class="mt-8 sm:mt-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            <!-- Left Side: Oversized Typography + Direct Telemetry -->
+            <div class="lg:col-span-6 space-y-6">
+              <h2
+                class="font-display font-bold uppercase tracking-[-0.03em] leading-[0.92] text-white"
+                style="font-size: clamp(2.5rem, 5.8vw, 4.8rem);"
+              >
+                INITIATE<br />
+                <span class="metallic-text">CONTACT.</span>
+              </h2>
+
+              <p class="text-sm sm:text-base text-neutral-300 max-w-md leading-relaxed">
+                Open to quality engineering leadership, manufacturing consultancy, and strategic commercial partnerships.
+              </p>
+
+              <!-- Direct Email with One-Click Copy -->
+              <div class="pt-4 border-t border-white/20">
+                <div class="font-mono text-[10px] tracking-[0.2em] text-white/50 uppercase">DIRECT ELECTRONIC MAIL</div>
+                <div class="mt-2 flex flex-wrap items-center gap-3">
+                  <a href="mailto:dhansh456@gmail.com" class="font-mono text-base sm:text-lg text-white hover:underline break-all">
+                    dhansh456@gmail.com
+                  </a>
+                  <button
+                    id="copy-email-btn"
+                    type="button"
+                    class="px-3 py-1 rounded-full border border-white/35 bg-black/60 hover:bg-white hover:text-black font-mono text-[10px] tracking-[0.16em] uppercase transition-all"
+                  >
+                    COPY EMAIL
+                  </button>
+                </div>
+              </div>
+
+              <!-- Location & Social Placeholders -->
+              <div class="pt-4 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <div class="font-mono text-[10px] tracking-[0.2em] text-white/50 uppercase">LOCATION</div>
+                  <div class="mt-1 text-sm text-white">Erode, Tamil Nadu, India</div>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <a href="#linkedin" onclick="event.preventDefault(); showToast('LinkedIn link placeholder — update href later.');" class="btn-sweep px-3.5 py-1.5 rounded-full border border-white/25 font-mono text-[11px] tracking-[0.12em] text-white">
+                    LINKEDIN ↗
+                  </a>
+                  <a href="#resume" onclick="event.preventDefault(); showToast('Resume PDF placeholder — update href later.');" class="btn-sweep px-3.5 py-1.5 rounded-full border border-white/25 font-mono text-[11px] tracking-[0.12em] text-white">
+                    RESUME ↗
+                  </a>
+                  <a href="#profile" onclick="event.preventDefault(); showToast('Profile link placeholder — update href later.');" class="btn-sweep px-3.5 py-1.5 rounded-full border border-white/25 font-mono text-[11px] tracking-[0.12em] text-white">
+                    PROFILE ↗
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Side: Minimalist Borderless Underlined Terminal Form -->
+            <div class="lg:col-span-6 bg-black/50 backdrop-blur-[3px] p-6 sm:p-8 border-l border-white/25">
+              <form id="contact-form" class="space-y-6">
+                <div>
+                  <label for="contact-name" class="block font-mono text-[10px] tracking-[0.22em] text-white/60 uppercase">
+                    01 // NAME *
+                  </label>
+                  <input
+                    id="contact-name"
+                    type="text"
+                    required
+                    placeholder="Enter your full name"
+                    class="mt-2 w-full bg-transparent border-0 border-b border-white/30 py-2.5 text-sm sm:text-base text-white placeholder-white/30 focus:outline-none focus:border-white transition-colors"
+                  />
+                </div>
+
+                <div>
+                  <label for="contact-email" class="block font-mono text-[10px] tracking-[0.22em] text-white/60 uppercase">
+                    02 // EMAIL *
+                  </label>
+                  <input
+                    id="contact-email"
+                    type="email"
+                    required
+                    placeholder="you@domain.com"
+                    class="mt-2 w-full bg-transparent border-0 border-b border-white/30 py-2.5 text-sm sm:text-base text-white placeholder-white/30 focus:outline-none focus:border-white transition-colors"
+                  />
+                </div>
+
+                <div>
+                  <label for="contact-message" class="block font-mono text-[10px] tracking-[0.22em] text-white/60 uppercase">
+                    03 // MESSAGE *
+                  </label>
+                  <textarea
+                    id="contact-message"
+                    rows="3"
+                    required
+                    placeholder="Write your message for Dhana Sekar V..."
+                    class="mt-2 w-full bg-transparent border-0 border-b border-white/30 py-2.5 text-sm sm:text-base text-white placeholder-white/30 focus:outline-none focus:border-white transition-colors resize-none"
+                  ></textarea>
+                </div>
+
+                <div class="pt-2">
+                  <button
+                    type="submit"
+                    id="contact-submit-btn"
+                    class="w-full py-3.5 px-6 rounded-full bg-white text-black hover:bg-neutral-200 font-mono text-xs font-bold tracking-[0.2em] uppercase transition-all active:scale-[0.99]"
+                  >
+                    OPEN EMAIL DRAFT →
+                  </button>
+                </div>
+
+                <div id="contact-status-banner" class="hidden pt-2 font-mono text-xs text-white/90 border-t border-white/20" role="status" aria-live="polite"></div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Footer & Full Reverse Warp to Entrance -->
+          <div class="mt-12 pt-5 border-t border-white/20 flex flex-wrap items-center justify-between gap-4">
+            <span class="font-mono text-[11px] tracking-[0.14em] text-white/45">
+              © 2026 DHANA SEKAR V. ALL RIGHTS RESERVED.
+            </span>
+            <button
+              type="button"
+              data-warp-to="0"
+              class="warp-trigger btn-sweep px-5 py-2.5 rounded-full border border-white/40 font-mono text-xs tracking-[0.16em] text-white"
+            >
+              ↑ REVERSE WARP TO 01 HOME
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast Banner -->
+  <div
+    id="toast-banner"
+    class="fixed bottom-5 right-5 z-[90] px-4 py-2.5 rounded-full border border-white/35 bg-black/95 backdrop-blur-md font-mono text-xs tracking-[0.12em] text-white shadow-2xl opacity-0 translate-y-3 pointer-events-none transition-all duration-300"
+  ></div>
+
+  <!-- ===================================================================== -->
+  <!-- COMPLETE DETERMINISTIC SPATIAL ENGINE                                 -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* -------------------------------------------------------------------
+       * 1. STATION CONFIGURATION (4 INNER TUNNEL WALLS)
+       * ------------------------------------------------------------------- */
+      const STATIONS = [
+        { id: 0, code: '01', name: 'HOME', wallLabel: 'ENTRANCE', wall: 'CENTER', u: 0.05 },
+        { id: 1, code: '02', name: 'ABOUT ME', wallLabel: 'RIGHT WALL', wall: 'RIGHT', u: 0.28 },
+        { id: 2, code: '03', name: 'EXPERIENCE', wallLabel: 'CEILING', wall: 'CEILING', u: 0.50 },
+        { id: 3, code: '04', name: 'SKILLS', wallLabel: 'LEFT WALL', wall: 'LEFT', u: 0.72 },
+        { id: 4, code: '05', name: 'CONTACT', wallLabel: 'FLOOR', wall: 'FLOOR', u: 0.92 }
+      ];
+
+      const PARTICLE_COUNT = 18000;
+      const TUNNEL_HALF_W = 6.5;
+      const TUNNEL_HALF_H = 4.2;
+      const WALL_HOLD_DIST = 5.2;
+
+      /* -------------------------------------------------------------------
+       * 2. DETERMINISTIC STATE MACHINE
+       * ------------------------------------------------------------------- */
+      const state = {
+        phase: 'PRELOADING', // 'PRELOADING' | 'INTRO' | 'ACTIVE_PAGE' | 'WALL_TRANSITION'
+        currentStation: 0,
+        targetStation: 0,
+        transitionDirection: 1, // 1 = forward into wall, -1 = reverse from wall
+        transitionStartTime: 0,
+        transitionDurationMs: 2600,
+        fromU: 0.05,
+        toU: 0.05,
+        cameraU: 0.01,
+        introStartTime: 0,
+        introRafId: null,
+        lastStepTimestamp: 0,
+        pointerX: -9999,
+        pointerY: -9999,
+        pointerActive: false,
+        isTabHidden: false
+      };
+
+      /* -------------------------------------------------------------------
+       * 3. DOM REFERENCES
+       * ------------------------------------------------------------------- */
+      const preloaderOverlay = document.getElementById('preloader-overlay');
+      const preloaderPercent = document.getElementById('preloader-percent');
+      const preloaderStatus = document.getElementById('preloader-status');
+      const preloaderBar = document.getElementById('preloader-bar');
+
+      const portraitCanvas = document.getElementById('portrait-particle-canvas');
+      const portraitCtx = portraitCanvas.getContext('2d');
+
+      const introLayer = document.getElementById('intro-layer');
+      const introCanvas = document.getElementById('intro-2d-canvas');
+      const introCtx = introCanvas.getContext('2d');
+      const introTimelineBar = document.getElementById('intro-timeline-bar');
+
+      const topNavbar = document.getElementById('top-navbar');
+      const navStationCode = document.getElementById('nav-station-code');
+      const toastBanner = document.getElementById('toast-banner');
+
+      const page0El = document.getElementById('page-0');
+      const heroLockup = document.getElementById('hero-lockup');
+      const homeRoleTag = document.getElementById('home-role-tag');
+      const homeSupportingContent = document.getElementById('home-supporting-content');
+
+      let toastTimer = null;
+      window.showToast = function (msg) {
+        toastBanner.textContent = msg;
+        toastBanner.classList.remove('opacity-0', 'translate-y-3');
+        toastBanner.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastBanner.classList.remove('opacity-100', 'translate-y-0');
+          toastBanner.classList.add('opacity-0', 'translate-y-3');
+        }, 3000);
+      };
+
+      /* -------------------------------------------------------------------
+       * 4. 18,000-PARTICLE STIPPLE PORTRAIT ENGINE & DIRECT PIXEL SAMPLER
+       * ------------------------------------------------------------------- */
+      // Normalized particle targets per slot [0..4]: Float32Array of (nx, ny, alpha, size)
+      const portraitSlotBuffers = new Array(5).fill(null);
+      const portraitSlotLabels = [
+        '01 // DEFAULT BUST STIPPLE PORTRAIT (DHANA SEKAR V)',
+        '02 // SLOT 02 (USES SLOT 01 UNTIL UPLOADED)',
+        '03 // SLOT 03 (USES SLOT 01 UNTIL UPLOADED)',
+        '04 // SLOT 04 (USES SLOT 01 UNTIL UPLOADED)',
+        '05 // SLOT 05 (USES SLOT 01 UNTIL UPLOADED)'
+      ];
+
+      // Live 18,000 particle simulation state
+      const pX = new Float32Array(PARTICLE_COUNT);
+      const pY = new Float32Array(PARTICLE_COUNT);
+      const pVx = new Float32Array(PARTICLE_COUNT);
+      const pVy = new Float32Array(PARTICLE_COUNT);
+      const pBaseAlpha = new Float32Array(PARTICLE_COUNT);
+      const pSize = new Float32Array(PARTICLE_COUNT);
+      const pScatterNx = new Float32Array(PARTICLE_COUNT);
+      const pScatterNy = new Float32Array(PARTICLE_COUNT);
+
+      let activeSlotBuffer = null;
+      let portraitCoalesce = 0; // 0 = scattered, 1 = crisp portrait
+      let portraitGlobalAlpha = 0;
+
+      /* High-Definition Default Stipple Portrait Matching Dhana Sekar V's Uploaded Stipple Photo */
+      async function buildDefaultDhanaSekarStippleBuffer() {
+        const image = new Image();
+        await new Promise((resolve, reject) => {
+          image.onload = resolve;
+          image.onerror = () => reject(new Error('Could not load particle_portrait.png.'));
+          image.src = 'particle_portrait.png';
+        });
+        return sampleImageToStippleBuffer(image);
+      }
+
+      /* Direct Stipple-Sampler Engine (Exact Pixel-to-Particle Mapping for Pre-Stippled Black-BG Images) */
+      function sampleImageToStippleBuffer(imgEl) {
+        const maxDim = 420;
+        const scale = Math.min(maxDim / imgEl.width, maxDim / imgEl.height, 1);
+        const w = Math.max(96, Math.round(imgEl.width * scale));
+        const h = Math.max(96, Math.round(imgEl.height * scale));
+
+        const off = document.createElement('canvas');
+        off.width = w;
+        off.height = h;
+        const ctx = off.getContext('2d');
+        ctx.fillStyle = '#000000';
+        ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(imgEl, 0, 0, w, h);
+
+        const data = ctx.getImageData(0, 0, w, h).data;
+
+        // Check corner luminance (< 30 indicates a pre-stippled image on a pure black background)
+        let cornerSum = 0;
+        let cornerCount = 0;
+        const patch = Math.max(4, Math.floor(Math.min(w, h) * 0.06));
+        for (let py = 0; py < patch; py++) {
+          for (let px = 0; px < patch; px++) {
+            const corners = [
+              (py * w + px) * 4,
+              (py * w + (w - 1 - px)) * 4,
+              ((h - 1 - py) * w + px) * 4,
+              ((h - 1 - py) * w + (w - 1 - px)) * 4
+            ];
+            for (let c = 0; c < 4; c++) {
+              const idx = corners[c];
+              cornerSum += 0.299 * data[idx] + 0.587 * data[idx + 1] + 0.114 * data[idx + 2];
+              cornerCount++;
+            }
+          }
+        }
+        const isPreStippled = cornerSum / Math.max(1, cornerCount) < 30;
+
+        const candidates = [];
+        for (let y = 0; y < h; y++) {
+          for (let x = 0; x < w; x++) {
+            const idx = (y * w + x) * 4;
+            const lum = (0.299 * data[idx] + 0.587 * data[idx + 1] + 0.114 * data[idx + 2]) / 255;
+
+            if (isPreStippled) {
+              // Exact 1:1 coordinate & brightness mapping for every bright stipple dot
+              if (lum > 0.12) {
+                const reps = lum > 0.72 ? 3 : lum > 0.38 ? 2 : 1;
+                for (let r = 0; r < reps; r++) {
+                  candidates.push({
+                    nx: (x / w - 0.5) * (w / h),
+                    ny: y / h - 0.5,
+                    alpha: Math.min(1, 0.38 + lum * 0.62),
+                    size: lum > 0.75 ? 1.65 : lum > 0.42 ? 1.25 : 0.95
+                  });
+                }
+              }
+            } else {
+              // Standard photo: centered oval silhouette isolation + stipple dithering
+              const dx = (x - w * 0.5) / (w * 0.36);
+              const dy = (y - h * 0.46) / (h * 0.44);
+              const dSq = dx * dx + dy * dy;
+              if (dSq < 1.0 && lum > 0.12) {
+                const edge = dSq > 0.72 ? 1 - (dSq - 0.72) / 0.28 : 1;
+                if (Math.random() < lum * edge * 0.88) {
+                  candidates.push({
+                    nx: (x / w - 0.5) * (w / h),
+                    ny: y / h - 0.5,
+                    alpha: Math.min(1, 0.4 + lum * 0.6),
+                    size: lum > 0.7 ? 1.5 : 1.1
+                  });
+                }
+              }
+            }
+          }
+        }
+
+        return packCandidatesToSlotBuffer(candidates);
+      }
+
+      function packCandidatesToSlotBuffer(candidates) {
+        const buf = new Float32Array(PARTICLE_COUNT * 4);
+        for (let i = 0; i < PARTICLE_COUNT; i++) {
+          const candidateIndex =
+            candidates.length === 0
+              ? 0
+              : candidates.length > PARTICLE_COUNT
+                ? Math.floor((i * candidates.length) / PARTICLE_COUNT)
+                : i % candidates.length;
+          const s =
+            candidates.length > 0
+              ? candidates[candidateIndex]
+              : { nx: 0, ny: 0, alpha: 0.7, size: 1.2 };
+          buf[i * 4] = s.nx + (Math.random() - 0.5) * 0.0022;
+          buf[i * 4 + 1] = s.ny + (Math.random() - 0.5) * 0.0022;
+          buf[i * 4 + 2] = s.alpha;
+          buf[i * 4 + 3] = s.size;
+        }
+        return buf;
+      }
+
+      async function initPortraitParticles() {
+        const defBuf = await buildDefaultDhanaSekarStippleBuffer();
+        for (let s = 0; s < 5; s++) {
+          portraitSlotBuffers[s] = new Float32Array(defBuf);
+        }
+        activeSlotBuffer = portraitSlotBuffers[0];
+
+        for (let i = 0; i < PARTICLE_COUNT; i++) {
+          const ang = Math.random() * Math.PI * 2;
+          const r = 0.55 + Math.random() * 0.65;
+          pScatterNx[i] = Math.cos(ang) * r;
+          pScatterNy[i] = Math.sin(ang) * r;
+
+          pX[i] = window.innerWidth * (0.5 + pScatterNx[i]);
+          pY[i] = window.innerHeight * (0.5 + pScatterNy[i]);
+          pBaseAlpha[i] = defBuf[i * 4 + 2];
+          pSize[i] = defBuf[i * 4 + 3];
+        }
+
+
+      }
+
+      function activatePortraitSlot(slotIdx) {
+        const buf = portraitSlotBuffers[slotIdx] || portraitSlotBuffers[0];
+        activeSlotBuffer = buf;
+        for (let i = 0; i < PARTICLE_COUNT; i++) {
+          pBaseAlpha[i] = buf[i * 4 + 2];
+          pSize[i] = buf[i * 4 + 3];
+        }
+      }
+
+      function resizePortraitCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        portraitCanvas.width = window.innerWidth * dpr;
+        portraitCanvas.height = window.innerHeight * dpr;
+        portraitCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      /* Render 18,000 Stipple Stardust Particles with ~140px Magnetic Swirl & Dispersion Physics */
+      function renderPortraitParticleLayer(timeSec) {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        portraitCtx.globalAlpha = 1;
+        portraitCtx.clearRect(0, 0, w, h);
+
+        if (portraitGlobalAlpha <= 0.01 || !activeSlotBuffer) return;
+
+        // Position slightly right-of-center on desktop so it never clashes with left-aligned text
+        const isDesktop = w >= 768;
+        const centerX = isDesktop ? w * 0.67 : w * 0.5;
+        const centerY = isDesktop ? h * 0.50 : h * 0.44;
+        const portraitHeightPx = Math.min(h * 0.84, isDesktop ? 760 : 520);
+
+        const c = portraitCoalesce;
+        const radius = 140;
+        const radiusSq = radius * radius;
+        const hasPointer = state.pointerActive && c > 0.7;
+        const pageDim = state.currentStation === 0 ? 1.0 : 0.72;
+        portraitCtx.fillStyle = '#ffffff';
+
+        for (let i = 0; i < PARTICLE_COUNT; i++) {
+          const nx = activeSlotBuffer[i * 4];
+          const ny = activeSlotBuffer[i * 4 + 1];
+
+          const sx = w * 0.5 + pScatterNx[i] * w;
+          const sy = h * 0.5 + pScatterNy[i] * h;
+
+          const tx = centerX + nx * portraitHeightPx;
+          const ty = centerY + ny * portraitHeightPx;
+
+          // Organic micro breathing drift
+          const driftX = Math.sin(timeSec * 1.15 + nx * 16 + ny * 11) * 1.3 * c;
+          const driftY = Math.cos(timeSec * 1.05 + ny * 14 - nx * 9) * 1.3 * c;
+
+          const goalX = sx + (tx - sx) * c + driftX;
+          const goalY = sy + (ty - sy) * c + driftY;
+
+          // Spring pull back toward Dhana Sekar V's exact likeness
+          pVx[i] += (goalX - pX[i]) * 0.14;
+          pVy[i] += (goalY - pY[i]) * 0.14;
+
+          let boostAlpha = 1.0;
+
+          // ~140px Magnetic Stardust Dispersion & Tangential Swirl Field
+          if (hasPointer) {
+            const dx = pX[i] - state.pointerX;
+            const dy = pY[i] - state.pointerY;
+            const dSq = dx * dx + dy * dy;
+            if (dSq < radiusSq && dSq > 0.01) {
+              const dist = Math.sqrt(dSq);
+              const falloff = 1 - dist / radius;
+              const invDist = 1 / dist;
+              const ux = dx * invDist;
+              const uy = dy * invDist;
+
+              // Radial repulsion + tangential swirl
+              const repel = falloff * falloff * 5.8;
+              const swirl = falloff * 3.4;
+              pVx[i] += ux * repel - uy * swirl;
+              pVy[i] += uy * repel + ux * swirl;
+              boostAlpha = 1 + falloff * 0.65;
+            }
+          }
+
+          pVx[i] *= 0.76;
+          pVy[i] *= 0.76;
+          pX[i] += pVx[i];
+          pY[i] += pVy[i];
+
+          const alpha = Math.min(1, pBaseAlpha[i] * portraitGlobalAlpha * pageDim * boostAlpha);
+          if (alpha > 0.02) {
+            const sz = pSize[i];
+            portraitCtx.globalAlpha = alpha;
+            portraitCtx.fillRect(pX[i], pY[i], sz, sz);
+          }
+        }
+        portraitCtx.globalAlpha = 1;
+      }
+
+      /* -------------------------------------------------------------------
+       * 5. THREE.JS 4-SIDED WIREFRAME TUNNEL & WALL MINI-PAGE BASES
+       * ------------------------------------------------------------------- */
+      let scene, camera, renderer, tunnelCurve;
+      let tunnelGroup, warpDustPoints;
+      const wallStations = {}; // Stores { mesh, panelPos, panelNormal, panelUp, stationU }
+
+      /* Render simple icon-and-name panels for the four tunnel walls */
+      function renderMiniPageTexture(stationId) {
+        const c = document.createElement('canvas');
+        c.width = 1024;
+        c.height = 640;
+        const ctx = c.getContext('2d');
+
+        ctx.fillStyle = '#030303';
+        ctx.fillRect(0, 0, c.width, c.height);
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 12;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        if (stationId === 1) {
+          ctx.beginPath();
+          ctx.arc(512, 215, 48, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(402, 365);
+          ctx.bezierCurveTo(402, 300, 450, 275, 512, 275);
+          ctx.bezierCurveTo(574, 275, 622, 300, 622, 365);
+          ctx.stroke();
+        } else if (stationId === 2) {
+          ctx.strokeRect(400, 205, 224, 150);
+          ctx.strokeRect(462, 160, 100, 45);
+          ctx.beginPath();
+          ctx.moveTo(400, 270);
+          ctx.lineTo(624, 270);
+          ctx.stroke();
+          ctx.strokeRect(496, 260, 32, 24);
+        } else if (stationId === 3) {
+          const teeth = 8;
+          const radii = [68, 68, 94, 94];
+          ctx.beginPath();
+          for (let i = 0; i < teeth * 4; i++) {
+            const angle = -Math.PI / 2 + (i * Math.PI * 2) / (teeth * 4);
+            const radius = radii[i % radii.length];
+            const x = 512 + Math.cos(angle) * radius;
+            const y = 265 + Math.sin(angle) * radius;
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.closePath();
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(512, 265, 34, 0, Math.PI * 2);
+          ctx.stroke();
+        } else if (stationId === 4) {
+          ctx.strokeRect(392, 190, 240, 160);
+          ctx.beginPath();
+          ctx.moveTo(392, 200);
+          ctx.lineTo(512, 295);
+          ctx.lineTo(632, 200);
+          ctx.moveTo(392, 340);
+          ctx.lineTo(480, 270);
+          ctx.moveTo(632, 340);
+          ctx.lineTo(544, 270);
+          ctx.stroke();
+        }
+
+        const pageNames = {
+          1: 'ABOUT ME',
+          2: 'EXPERIENCE',
+          3: 'SKILLS',
+          4: 'CONTACT'
+        };
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 52px "Space Grotesk", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(pageNames[stationId] || 'PAGE', 512, 470);
+
+        const tex = new THREE.CanvasTexture(c);
+        tex.anisotropy = 4;
+        tex.needsUpdate = true;
+        return tex;
+      }
+
+      /* Build Curved 4-Sided Rectangular Wireframe Tunnel & Orthonormal Wall Mini-Pages */
+      function buildThreeTunnel() {
+        scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x000000);
+        scene.fog = new THREE.FogExp2(0x000000, 0.011);
+
+        camera = new THREE.PerspectiveCamera(62, window.innerWidth / window.innerHeight, 0.1, 280);
+        renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        document.getElementById('webgl-container').appendChild(renderer.domElement);
+
+        tunnelGroup = new THREE.Group();
+        scene.add(tunnelGroup);
+
+        // Gentle S-curved CatmullRomCurve3 spine
+        const spinePoints = [
+          new THREE.Vector3(0, 0, 24),
+          new THREE.Vector3(0, 0, -28),
+          new THREE.Vector3(14, 3.8, -92),
+          new THREE.Vector3(-12, -3.2, -165),
+          new THREE.Vector3(10, 4.5, -240),
+          new THREE.Vector3(-6, 0, -315)
+        ];
+        tunnelCurve = new THREE.CatmullRomCurve3(spinePoints);
+
+        const segments = 180;
+        const W = TUNNEL_HALF_W; // 6.5
+        const H = TUNNEL_HALF_H; // 4.2
+        const divsW = 8;
+        const divsH = 6;
+
+        // Orthonormal frame helper at any spline parameter u:
+        // T = forward tangent, R = right vector, U = up vector
+        function getTunnelFrame(u) {
+          const C = tunnelCurve.getPointAt(u);
+          const T = tunnelCurve.getTangentAt(u).normalize();
+          const worldUp = new THREE.Vector3(0, 1, 0);
+          const R = new THREE.Vector3().crossVectors(T, worldUp).normalize();
+          const U = new THREE.Vector3().crossVectors(R, T).normalize();
+          return { C, T, R, U };
+        }
+
+        const positions = [];
+        const colors = [];
+
+        function getWallPoint(u, lx, ly) {
+          const { C, R, U } = getTunnelFrame(u);
+          return new THREE.Vector3().copy(C).addScaledVector(R, lx).addScaledVector(U, ly);
+        }
+
+        // Structural Rib Rings
+        for (let i = 0; i <= segments; i++) {
+          const u = i / segments;
+          const isRib = i % 6 === 0;
+          const lum = isRib ? 0.36 : 0.13;
+
+          const corners = [
+            getWallPoint(u, -W, -H),
+            getWallPoint(u, W, -H),
+            getWallPoint(u, W, H),
+            getWallPoint(u, -W, H)
+          ];
+
+          for (let k = 0; k < 4; k++) {
+            const a = corners[k];
+            const b = corners[(k + 1) % 4];
+            positions.push(a.x, a.y, a.z, b.x, b.y, b.z);
+            colors.push(lum, lum, lum, lum, lum, lum);
+          }
+        }
+
+        // Longitudinal Grid Lines on All 4 Sides
+        for (let i = 0; i < segments; i++) {
+          const u0 = i / segments;
+          const u1 = (i + 1) / segments;
+
+          for (let gx = 0; gx <= divsW; gx++) {
+            const lx = -W + (gx / divsW) * (W * 2);
+            const isEdge = gx === 0 || gx === divsW;
+            const lum = isEdge ? 0.44 : 0.15;
+
+            const f0 = getWallPoint(u0, lx, -H);
+            const f1 = getWallPoint(u1, lx, -H);
+            positions.push(f0.x, f0.y, f0.z, f1.x, f1.y, f1.z);
+            colors.push(lum, lum, lum, lum, lum, lum);
+
+            const c0 = getWallPoint(u0, lx, H);
+            const c1 = getWallPoint(u1, lx, H);
+            positions.push(c0.x, c0.y, c0.z, c1.x, c1.y, c1.z);
+            colors.push(lum * 0.85, lum * 0.85, lum * 0.85, lum * 0.85, lum * 0.85, lum * 0.85);
+          }
+
+          for (let gy = 1; gy < divsH; gy++) {
+            const ly = -H + (gy / divsH) * (H * 2);
+            const lum = 0.14;
+
+            const l0 = getWallPoint(u0, -W, ly);
+            const l1 = getWallPoint(u1, -W, ly);
+            positions.push(l0.x, l0.y, l0.z, l1.x, l1.y, l1.z);
+            colors.push(lum, lum, lum, lum, lum, lum);
+
+            const r0 = getWallPoint(u0, W, ly);
+            const r1 = getWallPoint(u1, W, ly);
+            positions.push(r0.x, r0.y, r0.z, r1.x, r1.y, r1.z);
+            colors.push(lum, lum, lum, lum, lum, lum);
+          }
+        }
+
+        const wireGeo = new THREE.BufferGeometry();
+        wireGeo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+        wireGeo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+        const wireMat = new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.96 });
+        tunnelGroup.add(new THREE.LineSegments(wireGeo, wireMat));
+
+        // Mount 4 Realistic 1024x640 Miniature Page Planes (5.2 x 3.25 units, 16:10 aspect)
+        // Strictly oriented inward using Matrix4.makeBasis(cross(panelUp, panelNormal), panelUp, panelNormal)
+        [1, 2, 3, 4].forEach((stId) => {
+          const st = STATIONS[stId];
+          const { C, T, R, U } = getTunnelFrame(st.u);
+
+          const panelPos = C.clone();
+          const panelNormal = new THREE.Vector3();
+          const panelUp = new THREE.Vector3();
+
+          if (st.wall === 'RIGHT') {
+            panelPos.addScaledVector(R, W - 0.06);
+            panelNormal.copy(R).negate(); // -R
+            panelUp.copy(U);              // +U
+          } else if (st.wall === 'CEILING') {
+            panelPos.addScaledVector(U, H - 0.06);
+            panelNormal.copy(U).negate(); // -U
+            panelUp.copy(T).negate();     // -T
+          } else if (st.wall === 'LEFT') {
+            panelPos.addScaledVector(R, -(W - 0.06));
+            panelNormal.copy(R);          // +R
+            panelUp.copy(U);              // +U
+          } else if (st.wall === 'FLOOR') {
+            panelPos.addScaledVector(U, -(H - 0.06));
+            panelNormal.copy(U);          // +U
+            panelUp.copy(T);              // +T
+          }
+
+          const rightAxis = new THREE.Vector3().crossVectors(panelUp, panelNormal).normalize();
+          const basisMat = new THREE.Matrix4().makeBasis(rightAxis, panelUp, panelNormal);
+          const baseQuat = new THREE.Quaternion().setFromRotationMatrix(basisMat);
+
+          const tex = renderMiniPageTexture(stId);
+          const planeGeo = new THREE.PlaneGeometry(5.2, 3.25);
+          const planeMat = new THREE.MeshBasicMaterial({
+            map: tex,
+            transparent: true,
+            opacity: 0.98,
+            side: THREE.FrontSide
+          });
+
+          const mesh = new THREE.Mesh(planeGeo, planeMat);
+          mesh.position.copy(panelPos);
+          mesh.quaternion.copy(baseQuat);
+
+          // Crisp white perimeter wireframe around mini-page
+          const border = new THREE.LineSegments(
+            new THREE.EdgesGeometry(planeGeo),
+            new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.95 })
+          );
+          mesh.add(border);
+
+          tunnelGroup.add(mesh);
+
+          wallStations[stId] = {
+            mesh,
+            border,
+            meshOpacity: planeMat.opacity,
+            borderOpacity: border.material.opacity,
+            stationU: st.u,
+            spineCenter: C.clone(),
+            panelPos: panelPos.clone(),
+            panelNormal: panelNormal.clone(),
+            panelUp: panelUp.clone(),
+            baseQuat: baseQuat.clone()
+          };
+        });
+
+        // Space-Warp Dust Particles inside Tunnel
+        const dustCount = 850;
+        const dustPos = new Float32Array(dustCount * 3);
+        for (let i = 0; i < dustCount; i++) {
+          dustPos[i * 3] = (Math.random() - 0.5) * 28;
+          dustPos[i * 3 + 1] = (Math.random() - 0.5) * 18;
+          dustPos[i * 3 + 2] = 20 - Math.random() * 330;
+        }
+        const dustGeo = new THREE.BufferGeometry();
+        dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
+        warpDustPoints = new THREE.Points(
+          dustGeo,
+          new THREE.PointsMaterial({ color: 0xffffff, size: 0.13, transparent: true, opacity: 0.42 })
+        );
+        scene.add(warpDustPoints);
+      }
+
+      /* -------------------------------------------------------------------
+       * 6. SPATIAL CALIBRATION PRELOADER (00% -> 100%)
+       * ------------------------------------------------------------------- */
+      async function runPreloader() {
+        const tasks = [
+          { pct: 10, text: 'PRELOADING TYPE SYSTEM...', run: () => document.fonts.ready },
+          { pct: 35, text: 'COMPILING WEBGL RENDERER...', run: () => buildThreeTunnel() },
+          { pct: 60, text: 'INITIALIZING 18,000 STIPPLE PARTICLES...', run: () => {
+            resizePortraitCanvas();
+            return initPortraitParticles();
+          }},
+          { pct: 85, text: 'MAPPING WELCOME VORTEX TARGETS...', run: () => initWelcomeTargets() },
+          { pct: 100, text: 'SYSTEM CALIBRATED // READY', run: () => {
+            if (renderer && scene && camera) renderer.compile(scene, camera);
+          }}
+        ];
+
+        for (let i = 0; i < tasks.length; i++) {
+          await tasks[i].run();
+          preloaderPercent.textContent = `${String(tasks[i].pct).padStart(2, '0')}%`;
+          preloaderStatus.textContent = tasks[i].text;
+          preloaderBar.style.width = `${tasks[i].pct}%`;
+          await new Promise((r) => setTimeout(r, 180));
+        }
+
+        await new Promise((r) => setTimeout(r, 220));
+        preloaderOverlay.classList.add('opacity-0', 'pointer-events-none');
+        setTimeout(() => preloaderOverlay.classList.add('hidden'), 520);
+
+        startRenderLoop();
+        start15sIntro();
+      }
+
+      /* -------------------------------------------------------------------
+       * 7. 15-SECOND AUTOMATED CINEMATIC INTRO (O PORTAL ZOOM + GLIDE)
+       * ------------------------------------------------------------------- */
+      let welcomePts = [];
+
+      function initWelcomeTargets() {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        introCanvas.width = w * dpr;
+        introCanvas.height = h * dpr;
+        introCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const off = document.createElement('canvas');
+        off.width = w;
+        off.height = h;
+        const oCtx = off.getContext('2d');
+        oCtx.fillStyle = '#000000';
+        oCtx.fillRect(0, 0, w, h);
+
+        const fontSize = Math.min(w * 0.135, 148);
+        oCtx.font = `700 ${fontSize}px "Space Grotesk", sans-serif`;
+        oCtx.textAlign = 'center';
+        oCtx.textBaseline = 'middle';
+        oCtx.fillStyle = '#ffffff';
+        oCtx.fillText('WELCOME', w / 2, h / 2);
+
+        const imgData = oCtx.getImageData(0, 0, w, h).data;
+        const step = w < 768 ? 3 : 2;
+        welcomePts = [];
+
+        const wordW = oCtx.measureText('WELCOME').width;
+        const prefixW = oCtx.measureText('WELC').width;
+        const oWidth = oCtx.measureText('O').width;
+        const oCenterX = w / 2 - wordW / 2 + prefixW + oWidth / 2;
+        const oCenterY = h / 2;
+
+        const oMask = document.createElement('canvas');
+        oMask.width = w;
+        oMask.height = h;
+        const oMaskCtx = oMask.getContext('2d');
+        oMaskCtx.font = `700 ${fontSize}px "Space Grotesk", sans-serif`;
+        oMaskCtx.textAlign = 'center';
+        oMaskCtx.textBaseline = 'middle';
+        oMaskCtx.fillStyle = '#ffffff';
+        oMaskCtx.fillText('O', oCenterX, oCenterY);
+        const oMaskData = oMaskCtx.getImageData(0, 0, w, h).data;
+
+        for (let y = 0; y < h; y += step) {
+          for (let x = 0; x < w; x += step) {
+            if (imgData[(y * w + x) * 4] > 140) {
+              const ang = Math.random() * Math.PI * 2;
+              const rad = Math.max(w, h) * (0.55 + Math.random() * 0.45);
+              welcomePts.push({
+                sx: w / 2 + Math.cos(ang) * rad,
+                sy: h / 2 + Math.sin(ang) * rad,
+                tx: x,
+                ty: y,
+                oCenterX,
+                oCenterY,
+                isO: oMaskData[(y * w + x) * 4 + 3] > 140,
+                size: 1.3 + Math.random() * 1.1
+              });
+            }
+          }
+        }
+      }
+
+      function resetHomeIntroStyles() {
+        page0El.style.transition = '';
+        page0El.style.opacity = '';
+        page0El.style.transform = '';
+        heroLockup.style.transition = '';
+        heroLockup.style.transform = '';
+        heroLockup.style.opacity = '';
+        [homeRoleTag, homeSupportingContent].forEach((el) => {
+          el.style.transition = '';
+          el.style.opacity = '';
+          el.style.transform = '';
+        });
+      }
+
+      function drawIntroRoleTag(alpha, centerX, top, heroFont) {
+        if (alpha <= 0.01) return;
+
+        const fontSize = Math.max(10, Math.min(12, heroFont * 0.16));
+        const label = 'MECHANICAL ENGINEER';
+        const height = fontSize + 12;
+
+        introCtx.save();
+        introCtx.globalAlpha = alpha;
+        introCtx.font = `600 ${fontSize}px "JetBrains Mono", monospace`;
+        introCtx.textAlign = 'center';
+        introCtx.textBaseline = 'middle';
+        introCtx.letterSpacing = `${(fontSize * 0.18).toFixed(2)}px`;
+
+        const width = introCtx.measureText(label).width + 24;
+        const left = centerX - width / 2;
+        const radius = height / 2;
+        introCtx.beginPath();
+        introCtx.moveTo(left + radius, top);
+        introCtx.lineTo(left + width - radius, top);
+        introCtx.arcTo(left + width, top, left + width, top + radius, radius);
+        introCtx.lineTo(left + width, top + height - radius);
+        introCtx.arcTo(left + width, top + height, left + width - radius, top + height, radius);
+        introCtx.lineTo(left + radius, top + height);
+        introCtx.arcTo(left, top + height, left, top + height - radius, radius);
+        introCtx.lineTo(left, top + radius);
+        introCtx.arcTo(left, top, left + radius, top, radius);
+        introCtx.closePath();
+        introCtx.fillStyle = 'rgba(0, 0, 0, 0.5)';
+        introCtx.fill();
+        introCtx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
+        introCtx.stroke();
+        introCtx.fillStyle = '#ffffff';
+        introCtx.fillText(label, centerX, top + height / 2);
+        introCtx.restore();
+      }
+
+      function prepareHomeTitleStage(heroFont) {
+        page0El.style.transition = 'none';
+        page0El.classList.remove('folding-away');
+        page0El.classList.add('active');
+        page0El.style.opacity = '1';
+        page0El.style.transform = 'scale(1)';
+        const scrollArea = page0El.querySelector('.page-scroll-area');
+        if (scrollArea) scrollArea.scrollTop = 0;
+
+        homeSupportingContent.style.transition = 'none';
+        homeSupportingContent.style.opacity = '0';
+
+        const rect = heroLockup.getBoundingClientRect();
+        const titleRange = document.createRange();
+        titleRange.selectNodeContents(heroLockup);
+        const titleRect = titleRange.getBoundingClientRect();
+        const fontSize = Number.parseFloat(getComputedStyle(heroLockup).fontSize) || heroFont;
+        const startScale = Math.min(0.75, heroFont / fontSize);
+        const titleCenterX = titleRect.left + titleRect.width * 0.5;
+        const titleCenterY = titleRect.top + titleRect.height * 0.5;
+        const transformOrigin = getComputedStyle(heroLockup).transformOrigin.split(/\s+/).map(Number.parseFloat);
+        const originX = rect.left + transformOrigin[0];
+        const originY = rect.top + transformOrigin[1];
+        const startX = window.innerWidth * 0.5 - (originX + (titleCenterX - originX) * startScale);
+        const startY = window.innerHeight * 0.5 - (originY + (titleCenterY - originY) * startScale);
+        heroLockup.style.transition = 'none';
+        heroLockup.style.transform = `translate3d(${startX.toFixed(1)}px, ${startY.toFixed(1)}px, 0px) scale(${startScale.toFixed(3)})`;
+        heroLockup.style.opacity = '0';
+
+        const tagRect = homeRoleTag.getBoundingClientRect();
+        const tagX = window.innerWidth * 0.5 - (tagRect.left + tagRect.width * 0.5);
+        const tagY = window.innerHeight * 0.5 + heroFont * 0.62 - tagRect.top;
+        homeRoleTag.style.transition = 'none';
+        homeRoleTag.style.transform = `translate3d(${tagX.toFixed(1)}px, ${tagY.toFixed(1)}px, 0px)`;
+        homeRoleTag.style.opacity = '0';
+      }
+
+      function start15sIntro() {
+        if (state.introRafId) cancelAnimationFrame(state.introRafId);
+        resetHomeIntroStyles();
+        resetWallMiniScreens(-1);
+        state.phase = 'INTRO';
+        state.currentStation = 0;
+        state.targetStation = 0;
+        state.cameraU = 0.008;
+        portraitCoalesce = 0;
+        portraitGlobalAlpha = 0;
+
+        hideAllPages();
+        topNavbar.classList.add('opacity-0', 'pointer-events-none');
+        introLayer.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
+
+        initWelcomeTargets();
+        const TOTAL_MS = 15000;
+        state.introStartTime = performance.now();
+
+        let glideTriggered = false;
+        let titleStagePrepared = false;
+
+        function introFrame(now) {
+          if (state.phase !== 'INTRO') return;
+          const elapsed = now - state.introStartTime;
+          const tSec = elapsed / 1000;
+          const w = window.innerWidth;
+          const h = window.innerHeight;
+
+          introTimelineBar.style.width = `${Math.min(100, (elapsed / TOTAL_MS) * 100)}%`;
+          introCtx.clearRect(0, 0, w, h);
+
+          /* 0.0s–7.4s: Zoom through the O, then fade into the tunnel */
+          if (tSec < 7.4) {
+            const tunnelFadeP = Math.max(0, Math.min(1, (tSec - 5.2) / 2.2));
+            const easeTunnelFade = tunnelFadeP * tunnelFadeP * (3 - 2 * tunnelFadeP);
+            state.cameraU = tSec < 5.2 ? 0.008 : 0.008 + easeTunnelFade * 0.92;
+
+            if (tSec < 5.2) {
+              const convP = Math.min(1, tSec / 3.0);
+              const easeConv = 1 - Math.pow(1 - convP, 3);
+
+              const zoomP = Math.max(0, Math.min(1, (tSec - 3.0) / 2.2));
+              const easeZoom = zoomP * zoomP * (3 - 2 * zoomP);
+              const focusRaw = Math.max(0, Math.min(1, (tSec - 2.65) / 0.55));
+              const focusP = focusRaw * focusRaw * (3 - 2 * focusRaw);
+
+              const ox = welcomePts.length ? welcomePts[0].oCenterX : w * 0.62;
+              const oy = welcomePts.length ? welcomePts[0].oCenterY : h * 0.5;
+
+              introCtx.fillStyle = '#000000';
+              introCtx.fillRect(0, 0, w, h);
+
+              const oZoomScale = Math.hypot(w, h) / (Math.min(w, h) * 0.055);
+              const ringScale = 1 + easeZoom * oZoomScale;
+              const fadeRaw = Math.max(0, Math.min(1, (zoomP - 0.62) / 0.38));
+              const ringAlpha = 1 - fadeRaw * fadeRaw * (3 - 2 * fadeRaw);
+
+              for (let i = 0; i < welcomePts.length; i++) {
+                const p = welcomePts[i];
+                let x = p.sx + (p.tx - p.sx) * easeConv;
+                let y = p.sy + (p.ty - p.sy) * easeConv;
+                let alpha = 0.92;
+                let size = p.size;
+
+                if (p.isO) {
+                  const dx = x - ox;
+                  const dy = y - oy;
+                  x = ox + dx * ringScale;
+                  y = oy + dy * ringScale;
+                  alpha *= ringAlpha;
+                  size *= 1 + easeZoom;
+                } else if (focusP > 0) {
+                  const outwardScale = 1 + focusP * 0.14;
+                  x = ox + (x - ox) * outwardScale;
+                  y = oy + (y - oy) * outwardScale;
+                  alpha *= 1 - focusP;
+                }
+
+                if (alpha > 0.01) {
+                  introCtx.fillStyle = `rgba(255, 255, 255, ${alpha.toFixed(3)})`;
+                  introCtx.fillRect(x, y, size, size);
+                }
+              }
+            } else {
+              const veilAlpha = 1 - easeTunnelFade;
+              if (veilAlpha > 0.01) {
+                introCtx.fillStyle = `rgba(0,0,0,${veilAlpha.toFixed(3)})`;
+                introCtx.fillRect(0, 0, w, h);
+              }
+
+              if (tSec >= 5.6) {
+                introCtx.fillStyle = 'rgba(255,255,255,0.55)';
+                introCtx.font = '11px "JetBrains Mono", monospace';
+                introCtx.textAlign = 'center';
+                introCtx.fillText('TRAVERSING 4-AXIS WIREFRAME CORRIDOR', w / 2, 42);
+              }
+            }
+          }
+
+          /* 7.4s–15.0s: Terminal name reveal, still hold, then glide to Home */
+          else {
+            const cSec = tSec - 7.4; // 0.0 -> 7.6s
+            state.cameraU = STATIONS[0].u;
+
+            const sceneFadeP = Math.max(0, Math.min(1, (cSec - 3.2) / 0.6));
+            const easeSceneFade = sceneFadeP * sceneFadeP * (3 - 2 * sceneFadeP);
+            const veilAlpha = cSec < 3.2 ? 0.96 : 0.96 * (1 - easeSceneFade);
+            if (veilAlpha > 0.01) {
+              introCtx.fillStyle = `rgba(0, 0, 0, ${veilAlpha.toFixed(3)})`;
+              introCtx.fillRect(0, 0, w, h);
+            }
+
+            const heroFont = Math.min(w * 0.072, 76);
+            introCtx.font = `700 ${heroFont}px "Space Grotesk", sans-serif`;
+            introCtx.textBaseline = 'middle';
+
+            const baseName = 'DHANA SEKAR';
+            const fullName = 'DHANA SEKAR V';
+            const baseW = introCtx.measureText(baseName).width;
+            const fullW = introCtx.measureText(fullName).width;
+            const cx = w / 2;
+            const cy = h / 2;
+
+            // 7.4s–8.7s: Terminal Chevron '>' Drop + Blinking Pixel Eyes
+            if (cSec < 1.3) {
+              const dropP = Math.min(1, cSec / 0.72);
+              const yOff =
+                dropP < 0.6
+                  ? -260 * (1 - Math.pow(dropP / 0.6, 2))
+                  : -Math.sin(((dropP - 0.6) / 0.4) * Math.PI) * 32;
+
+              introCtx.save();
+              introCtx.translate(cx - fullW * 0.42, cy + yOff);
+              introCtx.strokeStyle = '#ffffff';
+              introCtx.lineWidth = 5;
+              introCtx.lineCap = 'round';
+              introCtx.lineJoin = 'round';
+              introCtx.beginPath();
+              introCtx.moveTo(-16, -20);
+              introCtx.lineTo(14, 0);
+              introCtx.lineTo(-16, 20);
+              introCtx.stroke();
+
+              const blink = (cSec > 0.78 && cSec < 0.90) || (cSec > 1.05 && cSec < 1.15);
+              introCtx.fillStyle = '#ffffff';
+              if (blink) {
+                introCtx.fillRect(-13, -7, 5, 1.6);
+                introCtx.fillRect(-13, 6, 5, 1.6);
+              } else {
+                introCtx.beginPath();
+                introCtx.arc(-11, -7, 2.3, 0, Math.PI * 2);
+                introCtx.arc(-11, 7, 2.3, 0, Math.PI * 2);
+                introCtx.fill();
+              }
+              introCtx.restore();
+            }
+
+            // 8.7s–9.7s: Vertical Bar Sweep Revealing "DHANA SEKAR"
+            else if (cSec >= 1.3 && cSec < 2.3) {
+              const sp = (cSec - 1.3) / 1.0;
+              const easeSp = 1 - Math.pow(1 - sp, 3);
+              const barX = cx - fullW / 2 - 18 + (baseW + 36) * easeSp;
+
+              introCtx.save();
+              introCtx.beginPath();
+              introCtx.rect(0, cy - 90, barX, 180);
+              introCtx.clip();
+              introCtx.fillStyle = '#ffffff';
+              introCtx.textAlign = 'left';
+              introCtx.fillText(baseName, cx - fullW / 2, cy);
+              introCtx.restore();
+
+              introCtx.fillStyle = '#ffffff';
+              introCtx.shadowColor = '#ffffff';
+              introCtx.shadowBlur = 14;
+              introCtx.fillRect(barX - 3, cy - heroFont * 0.45, 6, heroFont * 0.9);
+              introCtx.shadowBlur = 0;
+            }
+
+            // 9.7s–10.6s: Parabolic Hop & Rotation into 'V'
+            else if (cSec >= 2.3 && cSec < 3.2) {
+              const hp = (cSec - 2.3) / 0.9;
+              introCtx.fillStyle = '#ffffff';
+              introCtx.textAlign = 'left';
+              introCtx.fillText(baseName, cx - fullW / 2, cy);
+
+              const vX =
+                cx -
+                fullW / 2 +
+                introCtx.measureText('DHANA SEKAR ').width +
+                introCtx.measureText('V').width * 0.5;
+              const arcY = -Math.sin(hp * Math.PI) * 70;
+
+              introCtx.save();
+              introCtx.translate(vX, cy + arcY);
+              introCtx.rotate((1 - hp) * Math.PI * 1.5);
+              introCtx.textAlign = 'center';
+              introCtx.fillText('V', 0, 0);
+              introCtx.restore();
+            }
+
+            // 10.6s–12.6s: Hold the name as the portrait and role tag fade in
+            else if (cSec >= 3.2 && cSec < 5.2) {
+              introCtx.fillStyle = '#ffffff';
+              introCtx.textAlign = 'center';
+              introCtx.fillText(fullName, cx, cy);
+
+              const tagP = Math.max(0, Math.min(1, (cSec - 3.35) / 0.65));
+              const easeTag = tagP * tagP * (3 - 2 * tagP);
+              drawIntroRoleTag(easeTag, cx, cy + heroFont * 0.62, heroFont);
+
+              const portraitP = Math.max(0, Math.min(1, (cSec - 3.2) / 2.0));
+              const easePortrait = 1 - Math.pow(1 - portraitP, 3);
+              portraitCoalesce = easePortrait * 0.55;
+              portraitGlobalAlpha = easePortrait * 0.9;
+            }
+
+            // 12.6s–15.0s: Hand off the title and tag, then glide into Home
+            else {
+              if (!titleStagePrepared) {
+                prepareHomeTitleStage(heroFont);
+                titleStagePrepared = true;
+              }
+
+              const handoffP = Math.max(0, Math.min(1, (cSec - 5.2) / 0.3));
+              const easeHandoff = handoffP * handoffP * (3 - 2 * handoffP);
+              heroLockup.style.opacity = easeHandoff.toFixed(3);
+              homeRoleTag.style.opacity = easeHandoff.toFixed(3);
+              introCtx.save();
+              introCtx.globalAlpha = 1 - easeHandoff;
+              introCtx.fillStyle = '#ffffff';
+              introCtx.textAlign = 'center';
+              introCtx.fillText(fullName, cx, cy);
+              introCtx.restore();
+              drawIntroRoleTag(1 - easeHandoff, cx, cy + heroFont * 0.62, heroFont);
+
+              if (!glideTriggered) {
+                if (cSec >= 5.5) {
+                  glideTriggered = true;
+                  startZeroCutHomeGlide(2.1);
+                }
+              }
+              const pRatio = Math.max(0, Math.min(1, (cSec - 5.5) / 2.1));
+              const easeHome = 1 - Math.pow(1 - pRatio, 3);
+              portraitCoalesce = 0.55 + 0.45 * easeHome;
+              portraitGlobalAlpha = 0.9 + 0.1 * easeHome;
+            }
+          }
+
+          if (elapsed >= TOTAL_MS) {
+            finishIntroCleanly();
+            return;
+          }
+
+          state.introRafId = requestAnimationFrame(introFrame);
+        }
+
+        state.introRafId = requestAnimationFrame(introFrame);
+      }
+
+      /* Single Unified #hero-lockup Glides Smoothly via CSS Transform (Zero Disappear/Swap) */
+      function startZeroCutHomeGlide(durationSec) {
+        page0El.style.transition = 'none';
+        page0El.classList.remove('folding-away');
+        page0El.classList.add('active');
+        page0El.style.opacity = '1';
+        page0El.style.transform = 'scale(1)';
+
+        heroLockup.style.transition = 'none';
+        homeRoleTag.style.transition = 'none';
+        homeSupportingContent.style.transition = 'none';
+
+        const glide = `transform ${durationSec}s cubic-bezier(0.16, 1, 0.3, 1)`;
+        heroLockup.style.transition = glide;
+        heroLockup.style.transform = 'translate3d(0px, 0px, 0px) scale(1)';
+        heroLockup.style.opacity = '1';
+        homeRoleTag.style.transition = glide;
+        homeRoleTag.style.transform = 'translate3d(0px, 0px, 0px)';
+        homeRoleTag.style.opacity = '1';
+        homeSupportingContent.style.transition = `opacity ${durationSec * 0.85}s ease ${durationSec * 0.1}s`;
+        homeSupportingContent.style.opacity = '1';
+
+        topNavbar.classList.remove('opacity-0', 'pointer-events-none');
+      }
+
+      function finishIntroCleanly() {
+        if (state.introRafId) {
+          cancelAnimationFrame(state.introRafId);
+          state.introRafId = null;
+        }
+        introLayer.classList.add('opacity-0', 'pointer-events-none');
+        setTimeout(() => introLayer.classList.add('hidden'), 280);
+
+        resetHomeIntroStyles();
+
+        state.phase = 'ACTIVE_PAGE';
+        state.currentStation = 0;
+        state.targetStation = 0;
+        state.cameraU = STATIONS[0].u;
+
+        activatePortraitSlot(0);
+        portraitCoalesce = 1;
+        portraitGlobalAlpha = 1;
+        resetWallMiniScreens(-1);
+
+        topNavbar.classList.remove('opacity-0', 'pointer-events-none');
+        showPageStage(0);
+      }
+
+      function skipIntroImmediately() {
+        if (state.introRafId) {
+          cancelAnimationFrame(state.introRafId);
+          state.introRafId = null;
+        }
+        introLayer.classList.add('hidden', 'opacity-0', 'pointer-events-none');
+
+        resetHomeIntroStyles();
+
+        state.phase = 'ACTIVE_PAGE';
+        state.currentStation = 0;
+        state.targetStation = 0;
+        state.cameraU = STATIONS[0].u;
+
+        activatePortraitSlot(0);
+        portraitCoalesce = 1;
+        portraitGlobalAlpha = 1;
+        resetWallMiniScreens(-1);
+
+        topNavbar.classList.remove('opacity-0', 'pointer-events-none');
+        showPageStage(0);
+      }
+
+      /* -------------------------------------------------------------------
+       * 8. DETERMINISTIC 4-STEP 3D CAMERA WALL ROTATION & EXPANSION
+       * ------------------------------------------------------------------- */
+      function hideAllPages() {
+        for (let i = 0; i < STATIONS.length; i++) {
+          const el = document.getElementById(`page-${i}`);
+          if (el) {
+            el.classList.remove('active');
+            el.classList.add('folding-away');
+          }
+        }
+      }
+
+      function showPageStage(stationId) {
+        for (let i = 0; i < STATIONS.length; i++) {
+          const el = document.getElementById(`page-${i}`);
+          if (!el) continue;
+          if (i === stationId) {
+            el.classList.remove('folding-away');
+            el.classList.add('active');
+            const scrollArea = el.querySelector('.page-scroll-area');
+            if (scrollArea) scrollArea.scrollTop = 0;
+          } else {
+            el.classList.remove('active');
+            el.classList.add('folding-away');
+          }
+        }
+        updateNavigation(stationId);
+      }
+
+      function resetWallMiniScreens(hiddenStationId) {
+        Object.keys(wallStations).forEach((stationKey) => {
+          const stationId = Number(stationKey);
+          const item = wallStations[stationId];
+          if (!item) return;
+          item.mesh.position.copy(item.panelPos);
+          item.mesh.quaternion.copy(item.baseQuat);
+          item.mesh.scale.set(1, 1, 1);
+          item.mesh.material.opacity = stationId === hiddenStationId ? 0 : item.meshOpacity;
+          item.border.material.opacity = stationId === hiddenStationId ? 0 : item.borderOpacity;
+        });
+      }
+
+      function updateNavigation(stationId) {
+        navStationCode.textContent = 'Portfolio';
+
+        document.querySelectorAll('.nav-pill').forEach((btn) => {
+          const id = Number(btn.getAttribute('data-warp-to'));
+          if (id === stationId) {
+            btn.classList.add('text-white', 'bg-white/15');
+            btn.classList.remove('text-white/55');
+          } else {
+            btn.classList.remove('text-white', 'bg-white/15');
+            btn.classList.add('text-white/55');
+          }
+        });
+
+        document.querySelectorAll('.mobile-pill').forEach((btn) => {
+          const id = Number(btn.getAttribute('data-warp-to'));
+          if (id === stationId) {
+            btn.classList.add('text-white', 'bg-white/15');
+            btn.classList.remove('text-white/65');
+          } else {
+            btn.classList.remove('text-white', 'bg-white/15');
+            btn.classList.add('text-white/65');
+          }
+        });
+      }
+
+      function navigateToStation(destId) {
+        if (destId < 0 || destId >= STATIONS.length) return;
+        if (state.phase === 'PRELOADING') return;
+        if (state.phase === 'INTRO') {
+          skipIntroImmediately();
+          if (destId === 0) return;
+        }
+        if (destId === state.currentStation && state.phase === 'ACTIVE_PAGE') return;
+
+        // If currently on a wall station (1..4) and going to Home (0) or another station,
+        // execute exact reverse 4->3->2->1 exit first if needed, or direct deterministic wall transition
+        const hops = Math.abs(destId - state.currentStation);
+        state.targetStation = destId;
+        state.fromU = state.cameraU;
+        state.toU = STATIONS[destId].u;
+        state.transitionDurationMs = 2350 + hops * 420;
+        state.transitionStartTime = performance.now();
+        state.phase = 'WALL_TRANSITION';
+        state.lastStepTimestamp = performance.now();
+
+        resetWallMiniScreens(-1);
+        hideAllPages();
+        updateNavigation(destId);
+      }
+
+      /* -------------------------------------------------------------------
+       * 9. MAIN 60FPS RENDER LOOP (STRICT 4-STEP CAMERA SEQUENCE)
+       * ------------------------------------------------------------------- */
+      const clock = new THREE.Clock();
+      let rafStarted = false;
+
+      // Reusable Three.js vectors for zero-allocation 60fps math
+      const tmpPos = new THREE.Vector3();
+      const tmpLook = new THREE.Vector3();
+      const tmpUp = new THREE.Vector3();
+      const forwardCamPos = new THREE.Vector3();
+      const forwardLookAt = new THREE.Vector3();
+      const forwardUp = new THREE.Vector3(0, 1, 0);
+      const wallHoldPos = new THREE.Vector3();
+      const wallZoomPos = new THREE.Vector3();
+
+      function startRenderLoop() {
+        if (rafStarted) return;
+        rafStarted = true;
+
+        function animate() {
+          requestAnimationFrame(animate);
+          if (state.isTabHidden || !renderer || !scene || !camera || !tunnelCurve) return;
+
+          const elapsed = clock.getElapsedTime();
+          let warpSpeed = 0;
+
+          if (state.phase === 'INTRO') {
+            const u = Math.min(0.98, Math.max(0.008, state.cameraU));
+            const C = tunnelCurve.getPointAt(u);
+            const lookPt = tunnelCurve.getPointAt(Math.min(0.995, u + 0.04));
+            camera.position.copy(C);
+            camera.up.set(0, 1, 0);
+            camera.lookAt(lookPt);
+            camera.fov = 72;
+            camera.updateProjectionMatrix();
+          } else if (state.phase === 'ACTIVE_PAGE') {
+            const u = STATIONS[state.currentStation].u;
+            const C = tunnelCurve.getPointAt(u);
+            const lookPt = tunnelCurve.getPointAt(Math.min(0.995, u + 0.04));
+            camera.position.copy(C);
+            camera.up.set(0, 1, 0);
+            camera.lookAt(lookPt);
+            camera.fov += (62 - camera.fov) * 0.15;
+            camera.updateProjectionMatrix();
+          } else if (state.phase === 'WALL_TRANSITION') {
+            const now = performance.now();
+            const rawP = Math.min(1, (now - state.transitionStartTime) / state.transitionDurationMs);
+
+            // Disperse stipple particles mid-transit and coalesce into target page's portrait
+            if (rawP < 0.48) {
+              portraitCoalesce = Math.max(0.06, 1 - rawP * 1.95);
+              portraitGlobalAlpha = Math.max(0.08, 1 - rawP * 1.8);
+            } else {
+              if (rawP >= 0.48 && rawP < 0.54) {
+                activatePortraitSlot(state.targetStation);
+              }
+              const fP = (rawP - 0.48) / 0.52;
+              portraitCoalesce = 0.06 + 0.94 * (1 - Math.pow(1 - fP, 3));
+              portraitGlobalAlpha = Math.min(1, fP * 1.15);
+            }
+
+            if (state.targetStation === 0) {
+              // Returning to 01 Home Entrance Chamber
+              const easeU = rawP < 0.5 ? 4 * rawP * rawP * rawP : 1 - Math.pow(-2 * rawP + 2, 3) / 2;
+              state.cameraU = state.fromU + (state.toU - state.fromU) * easeU;
+              warpSpeed = Math.sin(rawP * Math.PI);
+
+              const C = tunnelCurve.getPointAt(state.cameraU);
+              const lookPt = tunnelCurve.getPointAt(Math.min(0.995, state.cameraU + 0.04));
+              camera.position.copy(C);
+              camera.up.set(0, 1, 0);
+              camera.lookAt(lookPt);
+              camera.fov = 62 + warpSpeed * 14;
+              camera.updateProjectionMatrix();
+
+              if (rawP >= 0.92) {
+                const page0 = document.getElementById('page-0');
+                if (page0) {
+                  page0.classList.remove('folding-away');
+                  page0.classList.add('active');
+                }
+              }
+
+              if (rawP >= 1) {
+                state.currentStation = 0;
+                state.phase = 'ACTIVE_PAGE';
+                portraitCoalesce = 1;
+                portraitGlobalAlpha = 1;
+                showPageStage(0);
+              }
+            } else {
+              /* ===========================================================
+               * STRICT 4-STEP 3D CAMERA WALL ROTATION -> MINI-PAGE -> EXPAND
+               * =========================================================== */
+              const ws = wallStations[state.targetStation];
+
+              // Step 1 (0.00 -> 0.48): Travel along tunnel spine looking forward down the tunnel
+              const step1P = Math.min(1, rawP / 0.48);
+              const easeStep1 =
+                step1P < 0.5 ? 4 * step1P * step1P * step1P : 1 - Math.pow(-2 * step1P + 2, 3) / 2;
+
+              state.cameraU = state.fromU + (ws.stationU - state.fromU) * easeStep1;
+              warpSpeed = Math.sin(step1P * Math.PI);
+
+              forwardCamPos.copy(tunnelCurve.getPointAt(state.cameraU));
+              forwardLookAt.copy(tunnelCurve.getPointAt(Math.min(0.995, state.cameraU + 0.045)));
+
+              // Perpendicular camera position at distance 5.2 in front of the target wall
+              wallHoldPos.copy(ws.panelPos).addScaledVector(ws.panelNormal, WALL_HOLD_DIST);
+
+              if (rawP <= 0.48) {
+                // Pure Step 1: Traveling along tunnel spine looking forward
+                camera.position.copy(forwardCamPos);
+                camera.up.copy(forwardUp);
+                camera.lookAt(forwardLookAt);
+                camera.fov = 62 + warpSpeed * 14;
+                camera.updateProjectionMatrix();
+              } else if (rawP <= 0.68) {
+                // Pure Step 2 (0.48 -> 0.68): Stop advancing along spine; rotate camera lookAt & up vector
+                // from looking down the tunnel to facing PERPENDICULARLY straight at ws.panelPos!
+                const step2P = (rawP - 0.48) / 0.20;
+                const easeRot = step2P * step2P * (3 - 2 * step2P);
+
+                tmpPos.lerpVectors(forwardCamPos, wallHoldPos, easeRot);
+                tmpLook.lerpVectors(forwardLookAt, ws.panelPos, easeRot);
+                tmpUp.lerpVectors(forwardUp, ws.panelUp, easeRot).normalize();
+
+                camera.position.copy(tmpPos);
+                camera.up.copy(tmpUp);
+                camera.lookAt(tmpLook);
+                camera.fov = 62;
+                camera.updateProjectionMatrix();
+              } else if (rawP <= 0.72) {
+                // Pure Step 3 (0.68 -> 0.72): Briefly hold the centered mini-page before it expands.
+                camera.position.copy(wallHoldPos);
+                camera.up.copy(ws.panelUp);
+                camera.lookAt(ws.panelPos);
+                camera.fov = 62;
+                camera.updateProjectionMatrix();
+              } else {
+                // Pure Step 4 (0.72 -> 1.00): Mini-page and HTML page expand together.
+                const step4P = (rawP - 0.72) / 0.28;
+                const easeZoom = step4P * step4P * (3 - 2 * step4P);
+
+                // Detach mesh forward along panelNormal & scale up
+                ws.mesh.position.copy(ws.panelPos).addScaledVector(ws.panelNormal, easeZoom * 1.4);
+                const scaleVal = 1 + easeZoom * 1.85;
+                ws.mesh.scale.set(scaleVal, scaleVal, 1);
+
+                // Zoom camera smoothly toward the expanding mini-page along panelNormal
+                wallZoomPos.copy(ws.panelPos).addScaledVector(ws.panelNormal, WALL_HOLD_DIST - easeZoom * 2.3);
+                camera.position.copy(wallZoomPos);
+                camera.up.copy(ws.panelUp);
+                camera.lookAt(ws.mesh.position);
+
+                const targetEl = document.getElementById(`page-${state.targetStation}`);
+                if (targetEl) {
+                  targetEl.classList.remove('folding-away');
+                  targetEl.classList.add('active');
+                  targetEl.style.transition = 'none';
+                  targetEl.style.opacity = easeZoom.toFixed(3);
+                  targetEl.style.transform = `scale(${(0.52 + easeZoom * 0.48).toFixed(3)})`;
+                  targetEl.style.filter = `blur(${((1 - easeZoom) * 4).toFixed(2)}px)`;
+                  targetEl.style.pointerEvents = easeZoom >= 0.98 ? 'auto' : 'none';
+                }
+                ws.mesh.material.opacity = ws.meshOpacity * (1 - easeZoom);
+                ws.border.material.opacity = ws.borderOpacity * (1 - easeZoom);
+              }
+
+              if (rawP >= 1) {
+                state.currentStation = state.targetStation;
+                resetWallMiniScreens(state.currentStation);
+                state.cameraU = STATIONS[state.currentStation].u;
+                state.phase = 'ACTIVE_PAGE';
+                portraitCoalesce = 1;
+                portraitGlobalAlpha = 1;
+                const activePage = document.getElementById(`page-${state.currentStation}`);
+                if (activePage) {
+                  activePage.style.transition = '';
+                  activePage.style.opacity = '';
+                  activePage.style.transform = '';
+                  activePage.style.filter = '';
+                  activePage.style.pointerEvents = '';
+                }
+                showPageStage(state.currentStation);
+              }
+            }
+          }
+
+          if (warpDustPoints) {
+            warpDustPoints.rotation.z = elapsed * (0.02 + warpSpeed * 0.35);
+          }
+
+          renderer.render(scene, camera);
+          renderPortraitParticleLayer(elapsed);
+        }
+
+        animate();
+      }
+
+      /* -------------------------------------------------------------------
+       * 10. WHEEL, TOUCH, KEYBOARD & PRECISION CALIBRATION DIAL LOGIC
+       * ------------------------------------------------------------------- */
+      function stepStation(delta) {
+        const now = performance.now();
+        if (now - state.lastStepTimestamp < 800) return;
+        if (state.phase !== 'ACTIVE_PAGE') return;
+
+        const next = state.currentStation + delta;
+        if (next >= 0 && next < STATIONS.length) {
+          navigateToStation(next);
+        }
+      }
+
+      window.addEventListener(
+        'wheel',
+        (e) => {
+          if (state.phase !== 'ACTIVE_PAGE') return;
+          const activePage = document.getElementById(`page-${state.currentStation}`);
+          if (!activePage) return;
+          const scrollArea = activePage.querySelector('.page-scroll-area');
+          if (!scrollArea) return;
+
+          const scrollable = scrollArea.scrollHeight > scrollArea.clientHeight + 8;
+          const atTop = scrollArea.scrollTop <= 3;
+          const atBottom = scrollArea.scrollTop + scrollArea.clientHeight >= scrollArea.scrollHeight - 5;
+
+          if (!scrollable) {
+            if (e.deltaY > 24) stepStation(1);
+            else if (e.deltaY < -24) stepStation(-1);
+          } else {
+            if (e.deltaY > 32 && atBottom) stepStation(1);
+            else if (e.deltaY < -32 && atTop) stepStation(-1);
+          }
+        },
+        { passive: true }
+      );
+
+      let touchY0 = 0;
+      window.addEventListener(
+        'touchstart',
+        (e) => {
+          if (e.touches && e.touches.length) {
+            touchY0 = e.touches[0].clientY;
+            state.pointerX = e.touches[0].clientX;
+            state.pointerY = e.touches[0].clientY;
+            state.pointerActive = true;
+          }
+        },
+        { passive: true }
+      );
+
+      window.addEventListener(
+        'touchmove',
+        (e) => {
+          if (e.touches && e.touches.length) {
+            state.pointerX = e.touches[0].clientX;
+            state.pointerY = e.touches[0].clientY;
+            state.pointerActive = true;
+          }
+        },
+        { passive: true }
+      );
+
+      window.addEventListener(
+        'touchend',
+        (e) => {
+          state.pointerActive = false;
+          if (state.phase !== 'ACTIVE_PAGE') return;
+          if (!e.changedTouches || !e.changedTouches.length) return;
+
+          const dy = touchY0 - e.changedTouches[0].clientY;
+          const activePage = document.getElementById(`page-${state.currentStation}`);
+          if (!activePage) return;
+          const scrollArea = activePage.querySelector('.page-scroll-area');
+          if (!scrollArea) return;
+
+          const scrollable = scrollArea.scrollHeight > scrollArea.clientHeight + 8;
+          const atTop = scrollArea.scrollTop <= 3;
+          const atBottom = scrollArea.scrollTop + scrollArea.clientHeight >= scrollArea.scrollHeight - 5;
+
+          if (!scrollable) {
+            if (dy > 48) stepStation(1);
+            else if (dy < -48) stepStation(-1);
+          } else {
+            if (dy > 58 && atBottom) stepStation(1);
+            else if (dy < -58 && atTop) stepStation(-1);
+          }
+        },
+        { passive: true }
+      );
+
+      window.addEventListener('mousemove', (e) => {
+        state.pointerX = e.clientX;
+        state.pointerY = e.clientY;
+        state.pointerActive = true;
+
+        const cursor = document.getElementById('cad-cursor');
+        if (cursor) {
+          cursor.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
+          if (e.target.closest('button, a, input, textarea, label')) {
+            cursor.classList.add('hovering');
+          } else {
+            cursor.classList.remove('hovering');
+          }
+        }
+      });
+
+      window.addEventListener('mouseleave', () => {
+        state.pointerActive = false;
+      });
+
+      window.addEventListener('keydown', (e) => {
+        const drawer = document.getElementById('portraits-drawer');
+        if (e.key === 'Escape') {
+          if (!drawer.classList.contains('hidden')) {
+            drawer.classList.add('hidden');
+            return;
+          }
+          if (state.phase === 'INTRO') {
+            skipIntroImmediately();
+            return;
+          }
+        }
+
+        const tag = document.activeElement ? document.activeElement.tagName : '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+
+        if (e.key === 'ArrowDown' || e.key === 'PageDown') stepStation(1);
+        else if (e.key === 'ArrowUp' || e.key === 'PageUp') stepStation(-1);
+      });
+
+      // Drag-and-Drop Photo Support directly onto Viewport
+      window.addEventListener('dragover', (e) => e.preventDefault());
+      window.addEventListener('drop', (e) => {
+        e.preventDefault();
+        const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (!file || !file.type.startsWith('image/')) return;
+        loadUploadedFileIntoSlot(file, state.currentStation);
+      });
+
+      function loadUploadedFileIntoSlot(file, slotIdx) {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const sampled = sampleImageToStippleBuffer(img);
+            portraitSlotBuffers[slotIdx] = sampled;
+            portraitSlotLabels[slotIdx] = `0${slotIdx + 1} // MAPPED: ${file.name.toUpperCase().slice(0, 22)}`;
+            const stEl = document.getElementById(`slot-status-${slotIdx}`);
+            if (stEl) stEl.textContent = portraitSlotLabels[slotIdx];
+            if (state.currentStation === slotIdx) {
+              activatePortraitSlot(slotIdx);
+            }
+            showToast(`Slot 0${slotIdx + 1} (${STATIONS[slotIdx].name}) mapped to 18,000 stipple particles.`);
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      /* Precision Vernier Calibration Dial (04 · Skills) */
+      const DISCIPLINES = [
+        {
+          eyebrow: 'DISCIPLINE 01 // AUTOMOTIVE & MECHANICAL ENGINEERING',
+          title: 'QUALITY & MANUFACTURING',
+          badge: '96% CALIBRATED',
+          pct: '96%',
+          code: 'NODE // 01',
+          angle: -55,
+          items: [
+            { num: '01', name: 'GD&T & Dimensional Metrology', desc: 'Precision tolerance stack-up analysis and coordinate inspection across automotive assemblies.', val: 0.96 },
+            { num: '02', name: 'Root Cause Analysis (8D / CAPA)', desc: 'Structured failure isolation and permanent corrective action deployment on OEM production lines.', val: 0.97 },
+            { num: '03', name: 'APQP / PPAP & FMEA Systems', desc: 'End-to-end production part approval and proactive failure-mode risk mitigation.', val: 0.95 },
+            { num: '04', name: 'Lean Six Sigma & Kaizen', desc: 'Continuous defect reduction, process standardization, and zero-defect line optimization.', val: 0.94 }
+          ]
+        },
+        {
+          eyebrow: 'DISCIPLINE 02 // QUANTITATIVE QUALITY & METRICS',
+          title: 'DATA & ANALYTICS',
+          badge: '92% CALIBRATED',
+          pct: '92%',
+          code: 'NODE // 02',
+          angle: 0,
+          items: [
+            { num: '01', name: 'Advanced Excel & Pivot Modeling', desc: 'Multi-variable lookup models, automated KPI sheets, and operational audit tracking.', val: 0.95 },
+            { num: '02', name: 'Statistical Process Control (SPC)', desc: 'Process capability (Cp/Cpk) monitoring and early variance detection across batches.', val: 0.92 },
+            { num: '03', name: 'Quality & Sales KPI Dashboards', desc: 'Executive rejection-rate visualization and commercial performance scorecards.', val: 0.91 },
+            { num: '04', name: 'Defect & Demand Trend Analysis', desc: 'Quantitative pattern forecasting to prioritize engineering and inventory decisions.', val: 0.90 }
+          ]
+        },
+        {
+          eyebrow: 'DISCIPLINE 03 // COMMERCIAL EXECUTION & LEADERSHIP',
+          title: 'BUSINESS & OPERATIONS',
+          badge: '90% CALIBRATED',
+          pct: '90%',
+          code: 'NODE // 03',
+          angle: 55,
+          items: [
+            { num: '01', name: 'Commercial Strategy & P&L Ownership', desc: 'Full revenue, margin, and cost-structure management for sustainable business growth.', val: 0.92 },
+            { num: '02', name: 'B2B/B2C Sales & Client Relations', desc: 'Consultative selling, contract negotiation, and long-term customer retention.', val: 0.90 },
+            { num: '03', name: 'Vendor & Supply Chain Management', desc: 'Strategic supplier coordination, lead-time compression, and procurement optimization.', val: 0.91 },
+            { num: '04', name: 'Inventory & Workflow Planning', desc: 'Demand-aligned stock allocation and lean daily commercial operations.', val: 0.89 }
+          ]
+        }
+      ];
+
+      function initCalibrationDial() {
+        if (!document.getElementById('dial-readout-pct')) return;
+
+        const ticks = document.getElementById('dial-ticks-group');
+        if (ticks) {
+          ticks.innerHTML = '';
+          for (let deg = 0; deg < 360; deg += 10) {
+            const rad = (deg * Math.PI) / 180;
+            const major = deg % 30 === 0;
+            const r1 = major ? 120 : 126;
+            const r2 = 134;
+            const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+            line.setAttribute('x1', (150 + Math.cos(rad) * r1).toFixed(1));
+            line.setAttribute('y1', (150 + Math.sin(rad) * r1).toFixed(1));
+            line.setAttribute('x2', (150 + Math.cos(rad) * r2).toFixed(1));
+            line.setAttribute('y2', (150 + Math.sin(rad) * r2).toFixed(1));
+            line.setAttribute('stroke', major ? 'rgba(255,255,255,0.75)' : 'rgba(255,255,255,0.22)');
+            line.setAttribute('stroke-width', major ? '1.5' : '1');
+            ticks.appendChild(line);
+          }
+        }
+
+        document.querySelectorAll('.dial-node-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            selectDiscipline(Number(btn.getAttribute('data-discipline')));
+          });
+        });
+
+        selectDiscipline(0);
+      }
+
+      function selectDiscipline(idx) {
+        const d = DISCIPLINES[idx] || DISCIPLINES[0];
+        const needle = document.getElementById('dial-needle-group');
+        if (needle) needle.style.transform = `rotate(${d.angle}deg)`;
+
+        document.getElementById('dial-readout-pct').textContent = d.pct;
+        document.getElementById('dial-readout-code').textContent = d.code;
+        document.getElementById('skill-panel-eyebrow').textContent = d.eyebrow;
+        document.getElementById('skill-panel-title').textContent = d.title;
+        document.getElementById('skill-panel-badge').textContent = d.badge;
+
+        document.querySelectorAll('.dial-node-btn').forEach((btn) => {
+          const bIdx = Number(btn.getAttribute('data-discipline'));
+          btn.className =
+            bIdx === idx
+              ? 'dial-node-btn w-full flex items-center justify-between px-4 py-2.5 rounded-full border border-white bg-white text-black font-mono text-xs tracking-[0.12em] uppercase font-semibold transition-all'
+              : 'dial-node-btn w-full flex items-center justify-between px-4 py-2.5 rounded-full border border-white/25 bg-black hover:border-white text-white/75 hover:text-white font-mono text-xs tracking-[0.12em] uppercase transition-all';
+        });
+
+        document.getElementById('skill-focus-list').innerHTML = d.items
+          .map(
+            (it) => `
+            <div class="group">
+              <div class="flex items-baseline justify-between gap-3">
+                <div class="flex items-baseline gap-3">
+                  <span class="font-mono text-xs text-white/45">${it.num}</span>
+                  <h3 class="font-sans font-bold text-base sm:text-lg text-white group-hover:translate-x-1 transition-transform">
+                    ${it.name}
+                  </h3>
+                </div>
+                <span class="font-mono text-xs text-white/65">${Math.round(it.val * 100)}%</span>
+              </div>
+              <p class="mt-1 pl-7 text-xs sm:text-sm text-neutral-400 leading-relaxed">
+                ${it.desc}
+              </p>
+              <div class="mt-2.5 ml-7 h-[1px] bg-white/15 overflow-hidden">
+                <div class="dial-skill-bar h-full bg-white" style="transform: scaleX(${it.val});"></div>
+              </div>
+            </div>
+          `
+          )
+          .join('');
+      }
+
+      /* Render 5-Slot Stipple Portrait Drawer */
+      function renderPortraitDrawer() {
+        const list = document.getElementById('portrait-slots-list');
+        list.innerHTML = '';
+        STATIONS.forEach((st) => {
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between gap-3 p-3 rounded-xl border border-white/15 bg-black';
+          row.innerHTML = `
+            <div>
+              <div class="font-mono text-xs text-white font-semibold">${st.code} // ${st.name}</div>
+              <div id="slot-status-${st.id}" class="font-mono text-[10px] text-white/55 mt-0.5">${portraitSlotLabels[st.id]}</div>
+            </div>
+            <label class="px-3.5 py-1.5 rounded-full border border-white/30 bg-white/5 hover:bg-white hover:text-black font-mono text-[10px] tracking-[0.14em] uppercase text-white transition-all cursor-pointer">
+              UPLOAD IMAGE
+              <input type="file" accept="image/*" data-slot="${st.id}" class="hidden slot-input" />
+            </label>
+          `;
+          list.appendChild(row);
+        });
+
+        list.querySelectorAll('.slot-input').forEach((inp) => {
+          inp.addEventListener('change', (e) => {
+            const slotIdx = Number(e.target.getAttribute('data-slot'));
+            const file = e.target.files && e.target.files[0];
+            if (file && file.type.startsWith('image/')) {
+              loadUploadedFileIntoSlot(file, slotIdx);
+            }
+          });
+        });
+      }
+
+      const skillsMatrix = document.getElementById('skills-matrix');
+      if (skillsMatrix) {
+        const items = skillsMatrix.querySelectorAll('.skill-item');
+        items.forEach((item) => {
+          item.addEventListener('mouseenter', () => {
+            const group = item.getAttribute('data-group');
+            skillsMatrix.classList.add('has-hover');
+            items.forEach((other) => {
+              if (other.getAttribute('data-group') === group) {
+                other.classList.add('highlighted');
+              } else {
+                other.classList.remove('highlighted');
+              }
+            });
+          });
+        });
+        skillsMatrix.addEventListener('mouseleave', () => {
+          skillsMatrix.classList.remove('has-hover');
+          items.forEach((item) => item.classList.remove('highlighted'));
+        });
+      }
+
+      /* Wire Up All Controls */
+      document.querySelectorAll('.warp-trigger').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const dest = Number(btn.getAttribute('data-warp-to'));
+          document.getElementById('mobile-nav-menu').classList.add('hidden');
+          navigateToStation(dest);
+        });
+      });
+
+      document.getElementById('skip-intro-btn').addEventListener('click', skipIntroImmediately);
+      document.getElementById('replay-intro-btn').addEventListener('click', start15sIntro);
+
+      document.getElementById('mobile-nav-toggle').addEventListener('click', () => {
+        document.getElementById('mobile-nav-menu').classList.toggle('hidden');
+      });
+
+      document.getElementById('close-portraits-drawer-btn').addEventListener('click', () => {
+        document.getElementById('portraits-drawer').classList.add('hidden');
+      });
+
+      document.getElementById('copy-email-btn').addEventListener('click', async function () {
+        const address = 'dhansh456@gmail.com';
+        try {
+          let copied = false;
+          if (navigator.clipboard && window.isSecureContext) {
+            try {
+              await navigator.clipboard.writeText(address);
+              copied = true;
+            } catch (error) {
+              console.warn('Clipboard API unavailable; trying the compatibility path.', error);
+            }
+          }
+          if (!copied) {
+            const tmp = document.createElement('textarea');
+            tmp.value = address;
+            tmp.setAttribute('readonly', '');
+            tmp.style.position = 'fixed';
+            tmp.style.opacity = '0';
+            document.body.appendChild(tmp);
+            try {
+              tmp.select();
+              copied = document.execCommand('copy');
+            } finally {
+              tmp.remove();
+            }
+          }
+          if (!copied) throw new Error('Clipboard copy was unavailable.');
+          this.textContent = 'COPIED ✓';
+          showToast(`Copied ${address}`);
+          setTimeout(() => {
+            this.textContent = 'COPY EMAIL';
+          }, 2200);
+        } catch (error) {
+          console.error('Could not copy the contact email.', error);
+          showToast('Copy failed. Please select the email address.');
+        }
+      });
+
+      document.getElementById('contact-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!this.reportValidity()) return;
+
+        const name = document.getElementById('contact-name').value.trim();
+        const email = document.getElementById('contact-email').value.trim();
+        const msg = document.getElementById('contact-message').value.trim();
+        const banner = document.getElementById('contact-status-banner');
+        const subject = encodeURIComponent(`Portfolio inquiry from ${name}`);
+        const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${msg}`);
+        banner.textContent = 'EMAIL DRAFT READY // Review and send it in your email app.';
+        banner.classList.remove('hidden');
+        window.location.href = `mailto:dhansh456@gmail.com?subject=${subject}&body=${body}`;
+      });
+
+      window.addEventListener('resize', () => {
+        resizePortraitCanvas();
+        if (camera && renderer) {
+          camera.aspect = window.innerWidth / window.innerHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(window.innerWidth, window.innerHeight);
+        }
+        if (state.phase === 'INTRO') {
+          initWelcomeTargets();
+        }
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        state.isTabHidden = document.hidden;
+      });
+
+      window.onload = function () {
+        initCalibrationDial();
+        runPreloader().catch((error) => {
+          console.error('Portfolio initialization failed.', error);
+          preloaderStatus.textContent = 'ERROR // PARTICLE PORTRAIT FAILED TO LOAD';
+        });
+      };
+    })();
+  </script>
+</body>
+</html>
